@@ -1,42 +1,29 @@
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import { getTheme } from '../core/themes/themes'
 import { Backdrop } from './components/Backdrop'
 import { TabBar } from './components/TabBar'
+import { useGym } from './gym/GymProvider'
+import { GymRouter } from './gym/GymRouter'
+import { useRoute } from './routes'
 import { FoodScreen } from './screens/FoodScreen'
-import { GymScreen } from './screens/GymScreen'
 import { MeScreen } from './screens/MeScreen'
 import { TodayScreen } from './screens/TodayScreen'
 import { YogaScreen } from './screens/YogaScreen'
 import { useSettings } from './SettingsProvider'
-import { tabFromHash, type TabId } from './tabs'
+import { tabOf } from './tabs'
 import { cssVariables } from './theme/themeStyle'
 
-const SCREENS: Record<TabId, () => React.JSX.Element> = {
-  today: TodayScreen,
-  gym: GymScreen,
-  yoga: YogaScreen,
-  food: FoodScreen,
-  me: MeScreen,
-}
-
-function useTab(): TabId {
-  const [tab, setTab] = useState(() => tabFromHash(window.location.hash))
-  useEffect(() => {
-    const onChange = () => {
-      setTab(tabFromHash(window.location.hash))
-      window.scrollTo(0, 0)
-    }
-    window.addEventListener('hashchange', onChange)
-    return () => window.removeEventListener('hashchange', onChange)
-  }, [])
-  return tab
-}
+const SCREENS = { today: TodayScreen, yoga: YogaScreen, food: FoodScreen, me: MeScreen }
 
 export function App() {
   const { settings, storageError } = useSettings()
+  const gym = useGym()
   const theme = getTheme(settings.themeId)
-  const tab = useTab()
-  const Screen = SCREENS[tab]
+  const route = useRoute()
+  const tab = tabOf(route[0])
+  // Pages inside Gym have their own back button, as in the mockups.
+  const subPage = tab === 'gym' && route.length > 1
+  const Screen = tab === 'gym' ? null : SCREENS[tab]
 
   // Colours the browser and status bar areas outside the app.
   useEffect(() => {
@@ -48,15 +35,15 @@ export function App() {
   return (
     <div className="app" data-mode={theme.isDark ? 'dark' : 'light'} style={cssVariables(theme)}>
       {theme.hasBackdrop && settings.background === 'photo' && <Backdrop themeId={theme.id} />}
-      <main className="screen">
-        {storageError && (
+      <main className={subPage ? 'screen screen-sub' : 'screen'}>
+        {(storageError || gym.storageError) && (
           <p className="card" role="alert">
             Could not use this phone's storage. Changes may not be saved. Private Browsing can cause this.
           </p>
         )}
-        <Screen />
+        {Screen ? <Screen /> : <GymRouter route={route.slice(1)} />}
       </main>
-      <TabBar current={tab} />
+      {!subPage && <TabBar current={tab} />}
     </div>
   )
 }

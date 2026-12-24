@@ -1,0 +1,36 @@
+import type { Routine, Workout } from '../gym/types'
+import type { KeyValueStore } from './KeyValueStore'
+
+/** The user's own photo or clip of an exercise. One of each per exercise. */
+export interface MediaItem {
+  id: string
+  exerciseId: string
+  kind: 'photo' | 'video'
+  mime: string
+  data: ArrayBuffer
+}
+
+export interface Snapshot {
+  settings: unknown
+  routines: Routine[]
+  workouts: Workout[]
+  media: MediaItem[]
+}
+
+/** Storage port for everything the app saves. */
+export interface KineticStore extends KeyValueStore {
+  listRoutines(): Promise<Routine[]>
+  saveRoutine(routine: Routine): Promise<void>
+  deleteRoutine(id: string): Promise<void>
+  /** Finished workouts. */
+  listWorkouts(): Promise<Workout[]>
+  saveWorkout(workout: Workout): Promise<void>
+  deleteWorkout(id: string): Promise<void>
+  getActiveWorkout(): Promise<Workout | undefined>
+  setActiveWorkout(workout: Workout | undefined): Promise<void>
+  listMedia(exerciseId?: string): Promise<MediaItem[]>
+  saveMedia(item: MediaItem): Promise<void>
+  deleteMedia(id: string): Promise<void>
+  /** Replaces everything, all or nothing. */
+  replaceAll(snapshot: Snapshot): Promise<void>
+}

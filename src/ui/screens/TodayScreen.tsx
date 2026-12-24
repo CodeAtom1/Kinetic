@@ -1,8 +1,28 @@
 import { dayLabel } from '../../core/dates/dayLabel'
 import { getTheme } from '../../core/themes/themes'
 import { Card } from '../components/Card'
+import { setCounts } from '../../core/gym/workout'
+import { useGym } from '../gym/GymProvider'
+import { go } from '../routes'
 import { useSettings } from '../SettingsProvider'
 import { shadedPhoto } from '../theme/themeStyle'
+
+function WorkoutCard() {
+  const { active, workouts } = useGym()
+  const today = new Date().toDateString()
+  const done = workouts.filter((w) => new Date(w.startedAt).toDateString() === today)
+  return (
+    <Card title="Workout">
+      {done.map((w) => (
+        <p key={w.id}><b>{w.name}</b> <span className="muted">done · {w.exercises.length} exercises · {setCounts(w).done} sets</span></p>
+      ))}
+      {!done.length && !active && <p className="muted">Nothing logged today.</p>}
+      <button className="secondary" onClick={() => go(active ? 'gym/workout' : 'gym')}>
+        {active ? `Resume ${active.name}` : 'Go to Gym'}
+      </button>
+    </Card>
+  )
+}
 
 export function TodayScreen() {
   const { settings } = useSettings()
@@ -18,7 +38,7 @@ export function TodayScreen() {
         <h1>Today</h1>
       </header>
       <Card title="Calories"><p className="muted">Food logging arrives in a later milestone.</p></Card>
-      <Card title="Workout"><p className="muted">Gym and yoga summaries will show here.</p></Card>
+      <WorkoutCard />
       <Card title="Weight"><p className="muted">Your weight trend will show here.</p></Card>
     </>
   )

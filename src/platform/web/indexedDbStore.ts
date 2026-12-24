@@ -1,30 +1,59 @@
 import Dexie, { type Table } from 'dexie'
-import type { KeyValueStore } from '../../core/storage/KeyValueStore'
+import type { Routine, Workout } from '../../core/gym/types'
+import type { KineticStore, MediaItem } from '../../core/storage/KineticStore'
 
 interface Row {
   key: string
   value: unknown
 }
 
+const SETTINGS_KEY = 'settings'
+const ACTIVE_KEY = 'activeWorkout'
+
 class KineticDb extends Dexie {
   keyValue!: Table<Row, string>
+  routines!: Table<Routine, string>
+  workouts!: Table<Workout, string>
+  media!: Table<MediaItem, string>
 
   constructor(name: string) {
     super(name)
-    // Later milestones add tables with version(2), version(3)… Never edit a released version.
+    // Never edit a released version; add the next number instead.
     this.version(1).stores({ keyValue: 'key' })
+    this.version(2).stores({ routines: 'id', workouts: 'id, startedAt', media: 'id, exerciseId' })
   }
 }
 
-export function createIndexedDbStore(name = 'kinetic'): KeyValueStore {
+export function createIndexedDbStore(name = 'kinetic'): KineticStore {
   const db = new KineticDb(name)
+  const get = async (key: string) => (await db.keyValue.get(key))?.value
+  const set = async (key: string, value: unknown) => {
+    await db.keyValue.put({ key, value })
+  }
+
   return {
-    async get(key) {
-      return (await db.keyValue.get(key))?.value
-    },
-    async set(key, value) {
-      await db.keyValue.put({ key, value })
-    },
+    get,
+    set,
+    listRoutines: async () => (await db.routines.toArray()).sort((a, b) => a.createdAt - b.createdAt),
+    saveRoutine: async (routine) => void (await db.routines.put(routine)),
+    deleteRoutine: (id) => db.routines.delete(id),
+    listWorkouts: () => db.workouts.orderBy('startedAt').reverse().toArray(),
+    saveWorkout: async (workout) => void (await db.workouts.put(workout)),
+    deleteWorkout: (id) => db.workouts.delete(id),
+    getActiveWorkout: async () => (await get(ACTIVE_KEY)) as Workout | undefined,
+    setActiveWorkout: (workout) => (workout ? set(ACTIVE_KEY, workout) : db.keyValue.delete(ACTIVE_KEY)),
+    listMedia: (exerciseId) =>
+      exerciseId ? db.media.where('exerciseId').equals(exerciseId).toArray() : db.media.toArray(),
+    saveMedia: async (item) => void (await db.media.put(item)),
+    deleteMedia: (id) => db.media.delete(id),
+    replaceAll: (snapshot) =>
+      db.transaction('rw', [db.keyValue, db.routines, db.workouts, db.media], async () => {
+        await Promise.all([db.keyValue.clear(), db.routines.clear(), db.workouts.clear(), db.media.clear()])
+        await set(SETTINGS_KEY, snapshot.settings)
+        await db.routines.bulkAdd(snapshot.routines)
+        await db.workouts.bulkAdd(snapshot.workouts)
+        await db.media.bulkAdd(snapshot.media)
+      }),
   }
 }
 

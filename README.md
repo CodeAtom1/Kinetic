@@ -2,7 +2,12 @@
 
 A personal health tracker that runs as a web app (PWA) on your iPhone. Data stays on the phone.
 
-Milestone 1 is project setup: tabs, themes and saved settings. There is no logging yet.
+- Milestone 1: tabs, themes and saved settings.
+- Milestone 2: gym logging. Routines and a routine library, 46 exercises with how-to pages, a workout
+  screen with a tick per set and a rest timer, past workouts, and backup export and import.
+
+How-to text for five exercises comes from the approved mockups. The rest was written by AI and has
+**not been checked by a trainer**. The app says so on those pages.
 
 ## Run it on Ubuntu
 
@@ -60,11 +65,15 @@ npm run phone
 On the iPhone open `https://YOUR-HOSTNAME.local:4173` in **Safari**, then Share → **Add to Home Screen**.
 Open it once from the Home Screen while the computer is still serving. After that it also opens offline.
 
-To get an update, run `npm run phone` again, open the app, then close and reopen it.
+To get an update, run `git pull`, `npm install` and `npm run phone`, open the app, then close and
+reopen it. Saved data stays.
 
 **Keep the same address.** Saved data belongs to the exact address (`https`, host name and port).
 If you rename the computer or change the port, the app starts empty. Deleting the Home Screen
-icon can also delete its data, and there is no backup export yet.
+icon can also delete its data, so use **Me → Export backup** now and then and keep the file in Files
+or iCloud Drive. **Import backup** replaces everything in the app with the file.
+
+The rest timer beep does not sound when the iPhone is on silent or locked. The countdown stays right.
 
 ## Folders
 
@@ -91,3 +100,5 @@ Theme photos are from Unsplash: Mindaugas Vitkus (Indigo), Salman Sidheek (Midni
 Fethi Benattallah (Ocean), Vincent Guth (Aurora), Shane Stagner (Crimson Gold),
 Adam Neumann (Star Shield), Christopher Campbell (Web Red), naraa .in.ub (Night Knight),
 Oskar Kadaksoo (Jade Rage).
+
+Exercise photos are from Pexels. Each photographer is named under the photo on the exercise's page.

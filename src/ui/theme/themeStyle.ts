@@ -28,3 +28,5 @@ export function shadedPhoto(id: ThemeId): CSSProperties {
     backgroundSize: 'cover',
   }
 }
+
+export const exercisePhotoUrl = (id: string) => `${import.meta.env.BASE_URL}exercises/${id}.jpg`

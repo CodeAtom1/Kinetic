@@ -54,7 +54,8 @@ p { margin: 0; font-size: 14px; line-height: 1.45; }
   border: 1px solid var(--edge);
   box-shadow: var(--lift);
 }
-.card { border-radius: 20px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+.card { border-radius: 20px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; flex: none; }
+button.card { color: var(--ink); }
 .card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
 
 .hero { min-height: 108px; border-radius: 20px; padding: 12px 16px; display: flex; flex-direction: column; justify-content: flex-end; }

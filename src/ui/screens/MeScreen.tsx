@@ -3,6 +3,7 @@ import type { BackgroundMode } from '../../core/settings/settings'
 import { Card } from '../components/Card'
 import { useSettings } from '../SettingsProvider'
 import { shadedPhoto } from '../theme/themeStyle'
+import { DataCard } from './DataCard'
 
 const BACKGROUNDS: readonly { id: BackgroundMode; label: string }[] = [
   { id: 'none', label: 'None' },
@@ -53,8 +54,9 @@ export function MeScreen() {
           </div>
         )}
       </Card>
-      <Card title="Body, goals and backup">
-        <p className="muted">Arrives in a later milestone. Everything you save stays on this phone.</p>
+      <DataCard />
+      <Card title="Body and goals">
+        <p className="muted">Arrives in a later milestone.</p>
       </Card>
     </>
   )

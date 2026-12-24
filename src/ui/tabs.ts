@@ -9,7 +9,4 @@ export const TABS: readonly { id: TabId; label: string; icon: string }[] = [
   { id: 'me', label: 'Me', icon: 'M12 4a4 4 0 1 0 0 8a4 4 0 1 0 0-8zM4 21c1-4 4-6 8-6s7 2 8 6' },
 ]
 
-export function tabFromHash(hash: string): TabId {
-  const id = hash.replace(/^#\/?/, '')
-  return TABS.find((tab) => tab.id === id)?.id ?? 'today'
-}
+export const tabOf = (segment: string | undefined): TabId => TABS.find((t) => t.id === segment)?.id ?? 'today'
