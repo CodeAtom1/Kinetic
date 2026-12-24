@@ -1,0 +1,6 @@
+{
+  // Business logic is checked without DOM or Node types, so it stays portable to React Native.
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": { "lib": ["ES2022"], "types": [] },
+  "include": ["src/core"]
+}

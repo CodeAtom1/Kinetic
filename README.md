@@ -1,0 +1,93 @@
+# Kinetic
+
+A personal health tracker that runs as a web app (PWA) on your iPhone. Data stays on the phone.
+
+Milestone 1 is project setup: tabs, themes and saved settings. There is no logging yet.
+
+## Run it on Ubuntu
+
+You need Node 20.19+ or 22.12+. The Node in Ubuntu's own packages is often older;
+[nvm](https://github.com/nvm-sh/nvm) installs a current one (`nvm install 22`).
+
+```bash
+npm install
+npm run dev        # http://localhost:5173, reloads as you edit
+npm test
+npm run phone      # type-check, build and serve the installable app on port 4173
+```
+
+## Open it on your iPhone
+
+The app needs HTTPS to work offline, so you make your own certificate once.
+The iPhone and the computer must be on the same Wi-Fi.
+
+**1. Make the certificate (Ubuntu, in this folder)**
+
+```bash
+sudo apt install mkcert libnss3-tools avahi-daemon
+mkcert -install
+mkdir -p certs
+mkcert -cert-file certs/cert.pem -key-file certs/key.pem "$(hostname).local" localhost 127.0.0.1
+```
+
+**2. Send the root certificate to the iPhone**
+
+Serve a folder that holds only the public certificate (if ufw is on, first run `sudo ufw allow 8000/tcp`,
+and `sudo ufw delete allow 8000/tcp` when done):
+
+```bash
+mkdir -p /tmp/kinetic-ca && cp "$(mkcert -CAROOT)/rootCA.pem" /tmp/kinetic-ca/
+python3 -m http.server 8000 --directory /tmp/kinetic-ca
+```
+
+In Safari on the iPhone open `http://YOUR-HOSTNAME.local:8000/rootCA.pem` and tap **Allow**. Then:
+
+1. Settings → General → VPN & Device Management → the downloaded profile → **Install**.
+2. Settings → General → About → Certificate Trust Settings → turn the mkcert certificate **on**.
+
+Stop the Python server with Ctrl+C.
+
+> Never share or serve `rootCA-key.pem`. Whoever has it can impersonate any website to your iPhone.
+> Do not point the Python server at the `mkcert -CAROOT` folder itself, because the key is in it.
+
+**3. Run and install**
+
+```bash
+sudo ufw allow 4173/tcp    # only if the ufw firewall is on
+npm run phone
+```
+
+On the iPhone open `https://YOUR-HOSTNAME.local:4173` in **Safari**, then Share → **Add to Home Screen**.
+Open it once from the Home Screen while the computer is still serving. After that it also opens offline.
+
+To get an update, run `npm run phone` again, open the app, then close and reopen it.
+
+**Keep the same address.** Saved data belongs to the exact address (`https`, host name and port).
+If you rename the computer or change the port, the app starts empty. Deleting the Home Screen
+icon can also delete its data, and there is no backup export yet.
+
+## Folders
+
+| Path | What is in it |
+| --- | --- |
+| `src/core` | Business logic in plain TypeScript. No React and no browser APIs. |
+| `src/platform/web` | Browser-only code, such as IndexedDB storage. |
+| `src/ui` | React screens, components and styles. |
+| `public` | Icons and theme photos. |
+
+For React Native + Expo later: keep `src/core`, write a new `KeyValueStore`
+(see `src/core/storage`), and rebuild `src/ui`.
+
+`npm run typecheck` checks `src/core` without browser types, and a test stops it from importing packages.
+
+## API keys
+
+None are needed yet. See `.env.example`. Real keys go in `.env.local`, which git ignores.
+A `VITE_` value is visible to anyone who can open the app, so secret keys will need a small server.
+
+## Photo credits
+
+Theme photos are from Unsplash: Mindaugas Vitkus (Indigo), Salman Sidheek (Midnight),
+Fethi Benattallah (Ocean), Vincent Guth (Aurora), Shane Stagner (Crimson Gold),
+Adam Neumann (Star Shield), Christopher Campbell (Web Red), naraa .in.ub (Night Knight),
+Oskar Kadaksoo (Jade Rage).

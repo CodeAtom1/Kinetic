@@ -1,0 +1,87 @@
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font-family: 'Inter Variable', system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
+button { font: inherit; cursor: pointer; }
+a, button { -webkit-tap-highlight-color: transparent; transition: transform .14s ease, filter .14s ease; }
+a:active, button:active { transform: translateY(1px) scale(.97); filter: brightness(.95); }
+@media (prefers-reduced-motion: reduce) { a, button { transition: none; } a:active, button:active { transform: none; } }
+
+/* Frosted-glass values derived from the theme colours. */
+.app {
+  --glass: color-mix(in srgb, var(--card) 64%, transparent);
+  --edge: rgba(255,255,255,.8);
+  --lift: inset 0 1px 0 rgba(255,255,255,.95), 0 16px 32px -18px rgba(30,30,70,.4);
+  --mesh-a: 28%;
+  --mesh-b: 18%;
+}
+.app[data-mode='dark'] {
+  --glass: color-mix(in srgb, var(--card) 56%, transparent);
+  --edge: rgba(255,255,255,.11);
+  --lift: inset 0 1px 0 rgba(255,255,255,.07), 0 16px 32px -16px rgba(0,0,0,.85);
+  --mesh-a: 40%;
+  --mesh-b: 26%;
+}
+.app {
+  min-height: 100vh;
+  min-height: 100dvh;
+  color: var(--ink);
+  isolation: isolate;
+  position: relative;
+  background:
+    radial-gradient(120% 55% at 0% 0%, color-mix(in srgb, var(--accent) var(--mesh-a), transparent), transparent 62%),
+    radial-gradient(90% 45% at 100% 38%, color-mix(in srgb, var(--accent2) var(--mesh-b), transparent), transparent 62%),
+    radial-gradient(90% 50% at 15% 100%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 66%),
+    var(--bg);
+}
+
+.screen {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: calc(24px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right))
+    calc(88px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left));
+}
+h1 { margin: 0; font-size: 28px; font-weight: 800; }
+h2 { margin: 0; font-size: 15px; font-weight: 700; }
+p { margin: 0; font-size: 14px; line-height: 1.45; }
+.muted { color: var(--muted); font-size: 13px; }
+
+.card, .tabbar, .hero-glass, .hero-plain {
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  backdrop-filter: blur(18px) saturate(1.5);
+  border: 1px solid var(--edge);
+  box-shadow: var(--lift);
+}
+.card { border-radius: 20px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+.card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+
+.hero { min-height: 108px; border-radius: 20px; padding: 12px 16px; display: flex; flex-direction: column; justify-content: flex-end; }
+.hero-photo { color: #fff; }
+.hero-date { font-size: 13px; opacity: .9; }
+
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.tile { padding: 0; overflow: hidden; display: flex; flex-direction: column; border-radius: 16px; border: 1px solid; }
+.tile[aria-pressed='true'] { border: 2.5px solid var(--accent); }
+.tile-photo { position: relative; display: block; width: 100%; height: 64px; }
+.badge { position: absolute; top: 5px; right: 5px; padding: 2px 5px; border-radius: 6px; background: rgba(0,0,0,.55); color: #fff; font-size: 9px; font-weight: 700; }
+.tile-name { width: 100%; padding: 6px 4px 8px; font-size: 11px; font-weight: 700; }
+
+.segmented { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 12px; background: var(--bg); }
+.segmented button { min-height: 44px; border: 0; border-radius: 9px; background: transparent; color: var(--muted); font-size: 13px; font-weight: 600; }
+.segmented button[aria-pressed='true'] {
+  color: var(--on);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 78%, #fff), var(--accent) 72%);
+  box-shadow: 0 8px 18px -8px var(--accent), inset 0 1px 0 rgba(255,255,255,.35);
+}
+.preview { width: 100%; aspect-ratio: 16 / 9; border-radius: 14px; padding: 10px 12px; display: flex; align-items: flex-end; color: #fff; font-size: 11px; }
+
+.tabbar {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  display: flex; justify-content: space-around;
+  padding: 6px env(safe-area-inset-right) max(8px, env(safe-area-inset-bottom)) env(safe-area-inset-left);
+  border-width: 1px 0 0; border-top-color: var(--line);
+}
+.tabbar a { min-width: 60px; min-height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; color: var(--muted); text-decoration: none; }
+.tabbar a[aria-current='page'] { color: var(--accent); font-weight: 600; }
