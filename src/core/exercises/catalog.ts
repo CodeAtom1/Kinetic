@@ -155,6 +155,7 @@ Lying leg raise|Core|Body weight|10–15|drawing|
 Dumbbell side bend|Core|Dumbbell|10–15|drawing|
 Stability ball crunch|Core|Body weight|12–20|drawing|
 Barbell rollout|Core|Barbell|6–10|drawing|
+Sit-up|Core|Body weight|12–20|drawing|Shows it on a decline bench.
 Flutter kicks|Back|Body weight|20–30|drawing|
 `
 

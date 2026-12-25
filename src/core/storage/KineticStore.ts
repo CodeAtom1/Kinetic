@@ -26,6 +26,8 @@ export interface Snapshot {
   profile: Profile
   weights: WeightEntry[]
   background?: Picture
+  /** False for data saved before the preset routines existed, so they get added. */
+  seeded: boolean
 }
 
 /** Storage port for everything the app saves. */

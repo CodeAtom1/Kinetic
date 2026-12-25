@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest'
 import { createBackup, parseBackup } from '../src/core/backup/backup'
 import { EXERCISES, getExercise, searchExercises, suggestedReps } from '../src/core/exercises/catalog'
 import { formatClock, formatSets } from '../src/core/gym/format'
-import { LIBRARY } from '../src/core/gym/library'
+import { PRESET_ROUTINES, seedRoutines } from '../src/core/gym/presets'
 import {
   finishWorkout, lastSets, newRoutineExercise, routineFromWorkout, setForRemaining, setSetCount, startWorkout,
   tickNextSet, toggleSet,
@@ -40,9 +40,15 @@ describe('catalog', () => {
     expect(names('zzz')).toEqual([])
   })
 
-  it('has 20 library routines that only use known exercises', () => {
-    expect(LIBRARY).toHaveLength(20)
-    for (const r of LIBRARY) for (const id of r.exerciseIds) expect(() => getExercise(id), `${r.name}: ${id}`).not.toThrow()
+  it('has the six preset routines, using only known exercises and none twice', () => {
+    expect(PRESET_ROUTINES.map((r) => r.name)).toEqual([
+      'Chest & Triceps', 'Back & Biceps', 'Back & Biceps v2', 'Shoulders & Biceps', 'Abs & Legs', 'Abs & Legs v2',
+    ])
+    for (const r of PRESET_ROUTINES) {
+      const ids = r.items.map((i) => i.exerciseId)
+      for (const id of ids) expect(() => getExercise(id), `${r.name}: ${id}`).not.toThrow()
+      expect(new Set(ids).size, r.name).toBe(ids.length)
+    }
   })
 
   it('suggests the top of the range', () => {
@@ -96,6 +102,28 @@ describe('logging a workout', () => {
 })
 
 describe('storage and backup', () => {
+  it('adds the presets once, so a deleted one stays deleted', async () => {
+    const store = createIndexedDbStore('seed-db')
+    await store.saveRoutine({ ...routine, createdAt: 100 })
+    await seedRoutines(store)
+    expect(await store.listRoutines()).toHaveLength(7)
+    await store.deleteRoutine('preset-abs-legs')
+    await seedRoutines(store)
+    expect(await store.listRoutines()).toHaveLength(6)
+
+    const restored = createIndexedDbStore('seed-restored-db')
+    await restoreBackup(restored, await (await buildBackupFile(store)).text())
+    await seedRoutines(restored)
+    expect(await restored.listRoutines()).toHaveLength(6)
+  })
+
+  it('adds the presets after restoring a backup made before they existed', async () => {
+    const store = createIndexedDbStore('seed-old-db')
+    await restoreBackup(store, JSON.stringify({ app: 'kinetic', version: 1, exportedAt: 1, settings: {}, routines: [], workouts: [], media: [] }))
+    await seedRoutines(store)
+    expect(await store.listRoutines()).toHaveLength(6)
+  })
+
   it('keeps settings saved by milestone 1 when the database is upgraded', async () => {
     const old = new Dexie('upgrade-db')
     old.version(1).stores({ keyValue: 'key' })
@@ -127,7 +155,7 @@ describe('storage and backup', () => {
     const bad = [
       'hello',
       '{"app":"other"}',
-      JSON.stringify({ ...empty, version: 3 }),
+      JSON.stringify({ ...empty, version: 4 }),
       JSON.stringify({ ...empty, routines: [{ id: 'x' }] }),
       JSON.stringify({ ...empty, media: [{ id: 'm', exerciseId: 'bench-press', kind: 'photo', mime: 'image/svg+xml', base64: 'AAAA' }] }),
     ]

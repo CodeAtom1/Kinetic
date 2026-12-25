@@ -53,6 +53,7 @@ export async function restoreBackup(store: KineticStore, json: string): Promise<
     media: backup.media.map(({ base64, ...m }) => ({ ...m, data: fromBase64(base64) })),
     profile: backup.profile,
     weights: backup.weights,
+    seeded: backup.version >= 3,
     background: backup.background && { mime: backup.background.mime, data: fromBase64(backup.background.base64) },
   })
 }

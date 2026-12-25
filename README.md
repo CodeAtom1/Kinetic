@@ -3,7 +3,7 @@
 A personal health tracker that runs as a web app (PWA) on your iPhone. Data stays on the phone.
 
 - Milestone 1: tabs, themes and saved settings.
-- Milestone 2: gym logging. Routines and a routine library, 125 exercises with how-to pages and a search screen, a workout
+- Milestone 2: gym logging. Routines (six preset ones that you can edit, clone or delete), 126 exercises with how-to pages and a search screen, a workout
   screen with a tick per set and a rest timer, past workouts, and backup export and import.
 - Milestone 3: body and goals. Height, weight, age and activity, BMI, a daily calorie and macro target,
   a weight log with a trend, and your own background picture. Backups include all of it; backups made

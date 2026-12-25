@@ -5,8 +5,11 @@ import type { Routine, RoutineExercise, Workout, WorkoutExercise } from '../gym/
 import { MAX_SETS } from '../gym/workout'
 import { parseSettings, type Settings } from '../settings/settings'
 
-/** 2 added the body profile, weights and own background picture. Version 1 files still open. */
-export const BACKUP_VERSION = 2
+/**
+ * 2 added the body profile, weights and own background picture.
+ * 3 is the first with the preset routines among the others. Older files still open.
+ */
+export const BACKUP_VERSION = 3
 
 export interface BackupMedia {
   id: string
@@ -18,7 +21,8 @@ export interface BackupMedia {
 
 export interface Backup {
   app: 'kinetic'
-  version: typeof BACKUP_VERSION
+  /** The version of the file that was read, or BACKUP_VERSION for a new one. */
+  version: number
   exportedAt: number
   settings: Settings
   routines: Routine[]
@@ -168,16 +172,17 @@ export function parseBackup(json: string): Backup {
   }
   const data = (typeof raw === 'object' && raw !== null ? raw : {}) as Obj
   if (data.app !== 'kinetic') throw new BackupError('This is not a Kinetic backup file.')
-  if (data.version !== 1 && data.version !== BACKUP_VERSION) throw new BackupError('This backup was made by a newer version of the app. Update first.')
+  const version = data.version
+  if (version !== 1 && version !== 2 && version !== BACKUP_VERSION) throw new BackupError('This backup was made by a newer version of the app. Update first.')
   return {
     app: 'kinetic',
-    version: BACKUP_VERSION,
+    version,
     exportedAt: num(data.exportedAt, 'date'),
     settings: parseSettings(data.settings),
     routines: list(data.routines, 'routines').map(routine),
     workouts: list(data.workouts, 'workouts').map(workout),
     media: list(data.media, 'pictures').map(media),
-    ...(data.version === 1
+    ...(version === 1
       ? { profile: parseProfile(undefined), weights: [] }
       : { profile: profile(data.profile), weights: weights(data.weights), background: background(data.background) }),
   }

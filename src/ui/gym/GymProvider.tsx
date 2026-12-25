@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
+import { seedRoutines } from '../../core/gym/presets'
 import type { Routine, Workout } from '../../core/gym/types'
 import type { KineticStore } from '../../core/storage/KineticStore'
 
@@ -33,6 +34,7 @@ export function GymProvider({ store, children }: { store: KineticStore; children
 
   useEffect(() => {
     const load = async () => {
+      await seedRoutines(store)
       const [routines, workouts, active] = await Promise.all([
         store.listRoutines(),
         store.listWorkouts(),
