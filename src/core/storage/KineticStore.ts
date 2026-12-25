@@ -2,6 +2,7 @@ import type { Profile } from '../body/profile'
 import type { Dish, FoodEntry, SavedMeal } from '../food/types'
 import type { WeightEntry } from '../body/weights'
 import type { Routine, Workout } from '../gym/types'
+import type { Practice, YogaSession } from '../yoga/session'
 import type { KeyValueStore } from './KeyValueStore'
 
 /** The user's own photo or clip of an exercise. One of each per exercise. */
@@ -34,6 +35,9 @@ export interface Snapshot {
   savedMeals: SavedMeal[]
   /** The preset meals are already among them (or were deleted), so do not add them again. */
   mealsSeeded: boolean
+  yogaSessions: YogaSession[]
+  yogaLog: Practice[]
+  yogaSeeded: boolean
 }
 
 /** Storage port for everything the app saves. */
@@ -65,6 +69,15 @@ export interface KineticStore extends KeyValueStore {
   saveDishes(dishes: Dish[]): Promise<void>
   listSavedMeals(): Promise<SavedMeal[]>
   saveSavedMeals(meals: SavedMeal[]): Promise<void>
+  listSessions(): Promise<YogaSession[]>
+  saveSession(session: YogaSession): Promise<void>
+  deleteSession(id: string): Promise<void>
+  /** Finished practices, newest first. */
+  listPractices(): Promise<Practice[]>
+  savePractice(practice: Practice): Promise<void>
+  deletePractice(id: string): Promise<void>
+  getActivePractice(): Promise<Practice | undefined>
+  setActivePractice(practice: Practice | undefined): Promise<void>
   /** Replaces everything, all or nothing. */
   replaceAll(snapshot: Snapshot): Promise<void>
 }

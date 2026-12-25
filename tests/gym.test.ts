@@ -151,11 +151,11 @@ describe('storage and backup', () => {
   it('rejects a bad file without touching saved data', async () => {
     const store = createIndexedDbStore('safe-db')
     await store.saveRoutine({ ...routine, createdAt: 1 })
-    const empty = createBackup({ settings: DEFAULT_SETTINGS, routines: [], workouts: [], media: [], profile: DEFAULT_PROFILE, weights: [], foodLog: [], dishes: [], savedMeals: [] }, 1)
+    const empty = createBackup({ settings: DEFAULT_SETTINGS, routines: [], workouts: [], media: [], profile: DEFAULT_PROFILE, weights: [], foodLog: [], dishes: [], savedMeals: [], yogaSessions: [], yogaLog: [] }, 1)
     const bad = [
       'hello',
       '{"app":"other"}',
-      JSON.stringify({ ...empty, version: 6 }),
+      JSON.stringify({ ...empty, version: 7 }),
       JSON.stringify({ ...empty, routines: [{ id: 'x' }] }),
       JSON.stringify({ ...empty, media: [{ id: 'm', exerciseId: 'bench-press', kind: 'photo', mime: 'image/svg+xml', base64: 'AAAA' }] }),
     ]

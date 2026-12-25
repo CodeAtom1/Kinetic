@@ -24,7 +24,7 @@ export function DataCard() {
     setBusy(false)
   }
   const importBackup = async (file: File) => {
-    const warning = `Replace everything in the app with "${file.name}"? Your current routines, workouts and pictures will be deleted.`
+    const warning = `Replace everything in the app with "${file.name}"? Your current routines, workouts, food diary, yoga and pictures will be deleted.`
     if (!window.confirm(warning + (active ? ' The workout in progress will be discarded.' : ''))) return
     setBusy(true)
     try {

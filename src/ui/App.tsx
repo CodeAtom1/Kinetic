@@ -11,24 +11,26 @@ import { useRoute } from './routes'
 import { FoodScreen } from './screens/FoodScreen'
 import { MeScreen } from './screens/MeScreen'
 import { TodayScreen } from './screens/TodayScreen'
-import { YogaScreen } from './screens/YogaScreen'
+import { useYoga } from './yoga/YogaProvider'
+import { YogaRouter } from './yoga/YogaRouter'
 import { useSettings } from './SettingsProvider'
 import { tabOf } from './tabs'
 import { cssVariables } from './theme/themeStyle'
 
-const SCREENS = { today: TodayScreen, yoga: YogaScreen, food: FoodScreen, me: MeScreen }
+const SCREENS = { today: TodayScreen, food: FoodScreen, me: MeScreen }
 
 export function App() {
   const { settings, storageError } = useSettings()
   const gym = useGym()
   const body = useBody()
   const food = useFood()
+  const yoga = useYoga()
   const theme = getTheme(settings.themeId)
   const route = useRoute()
   const tab = tabOf(route[0])
-  // Pages inside Gym and Me have their own back button, as in the mockups.
-  const subPage = (tab === 'gym' || tab === 'me') && route.length > 1
-  const Screen = tab === 'gym' ? null : tab === 'me' && route[1] === 'weight' ? WeightScreen : SCREENS[tab]
+  // Pages inside Gym, Yoga and Me have their own back button, as in the mockups.
+  const subPage = (tab === 'gym' || tab === 'yoga' || tab === 'me') && route.length > 1
+  const Screen = tab === 'gym' || tab === 'yoga' ? null : tab === 'me' && route[1] === 'weight' ? WeightScreen : SCREENS[tab]
   const ownPhoto = settings.background === 'own' ? body.backgroundUrl : undefined
 
   // Colours the browser and status bar areas outside the app.
@@ -43,12 +45,12 @@ export function App() {
       {theme.hasBackdrop && settings.background === 'photo' && <Backdrop themeId={theme.id} />}
       {ownPhoto && <Backdrop photo={ownPhoto} />}
       <main className={subPage ? 'screen screen-sub' : 'screen'}>
-        {(storageError || gym.storageError || body.storageError || food.storageError) && (
+        {(storageError || gym.storageError || body.storageError || food.storageError || yoga.storageError) && (
           <p className="card" role="alert">
             Could not use this phone's storage. Changes may not be saved. Private Browsing can cause this.
           </p>
         )}
-        {Screen ? <Screen /> : <GymRouter route={route.slice(1)} />}
+        {Screen ? <Screen /> : tab === 'yoga' ? <YogaRouter route={route.slice(1)} /> : <GymRouter route={route.slice(1)} />}
       </main>
       {!subPage && <TabBar current={tab} />}
     </div>

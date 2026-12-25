@@ -23,3 +23,24 @@ export function beep(): void {
   tone.start()
   tone.stop(audio.currentTime + 0.6)
 }
+
+/** Keeps the screen on while a timer runs, where the phone supports it. Returns how to stop. */
+export function keepScreenOn(): () => void {
+  let lock: WakeLockSentinel | undefined
+  let stopped = false
+  const request = () => {
+    if (document.visibilityState !== 'visible') return
+    navigator.wakeLock?.request('screen').then(
+      (next) => (stopped ? void next.release() : void (lock = next)),
+      () => {},
+    )
+  }
+  request()
+  // iOS releases the lock when the app is left, so ask again on return.
+  document.addEventListener('visibilitychange', request)
+  return () => {
+    stopped = true
+    document.removeEventListener('visibilitychange', request)
+    void lock?.release()
+  }
+}

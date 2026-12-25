@@ -6,14 +6,16 @@ import { isDish, isFoodEntry, isSavedMeal } from '../food/validate'
 import type { Routine, RoutineExercise, Workout, WorkoutExercise } from '../gym/types'
 import { MAX_SETS } from '../gym/workout'
 import { parseSettings, type Settings } from '../settings/settings'
+import { isPractice, isSession, type Practice, type YogaSession } from '../yoga/session'
 
 /**
  * 2 added the body profile, weights and own background picture.
  * 3 is the first with the preset routines among the others.
  * 4 added the food diary, own dishes and saved meals.
- * 5 is the first with the preset meals among the saved ones. Older files still open.
+ * 5 is the first with the preset meals among the saved ones.
+ * 6 added yoga sessions and past practices. Older files still open.
  */
-export const BACKUP_VERSION = 5
+export const BACKUP_VERSION = 6
 
 export interface BackupMedia {
   id: string
@@ -38,6 +40,8 @@ export interface Backup {
   foodLog: FoodEntry[]
   dishes: Dish[]
   savedMeals: SavedMeal[]
+  yogaSessions: YogaSession[]
+  yogaLog: Practice[]
 }
 
 export const MEDIA_TYPES = {
@@ -186,7 +190,7 @@ export function parseBackup(json: string): Backup {
   const data = (typeof raw === 'object' && raw !== null ? raw : {}) as Obj
   if (data.app !== 'kinetic') throw new BackupError('This is not a Kinetic backup file.')
   const version = data.version
-  if (typeof version !== 'number' || ![1, 2, 3, 4, BACKUP_VERSION].includes(version)) throw new BackupError('This backup was made by a newer version of the app. Update first.')
+  if (typeof version !== 'number' || ![1, 2, 3, 4, 5, BACKUP_VERSION].includes(version)) throw new BackupError('This backup was made by a newer version of the app. Update first.')
   return {
     app: 'kinetic',
     version,
@@ -205,5 +209,8 @@ export function parseBackup(json: string): Backup {
           dishes: every(data.dishes, isDish, 'your dishes'),
           savedMeals: every(data.savedMeals, isSavedMeal, 'saved meals'),
         }),
+    ...(version < 6
+      ? { yogaSessions: [], yogaLog: [] }
+      : { yogaSessions: every(data.yogaSessions, isSession, 'yoga sessions'), yogaLog: every(data.yogaLog, isPractice, 'past yoga') }),
   }
 }

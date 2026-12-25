@@ -6,6 +6,7 @@ import { createIndexedDbStore, requestPersistentStorage } from './platform/web/i
 import { App } from './ui/App'
 import { BodyProvider } from './ui/body/BodyProvider'
 import { FoodProvider } from './ui/food/FoodProvider'
+import { YogaProvider } from './ui/yoga/YogaProvider'
 import { GymProvider } from './ui/gym/GymProvider'
 import { SettingsProvider } from './ui/SettingsProvider'
 import './ui/theme/app.css'
@@ -23,7 +24,9 @@ createRoot(document.getElementById('root')!).render(
       <GymProvider store={store}>
         <BodyProvider store={store}>
           <FoodProvider store={store}>
-            <App />
+            <YogaProvider store={store}>
+              <App />
+            </YogaProvider>
           </FoodProvider>
         </BodyProvider>
       </GymProvider>
