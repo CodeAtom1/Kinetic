@@ -3,7 +3,7 @@
 A personal health tracker that runs as a web app (PWA) on your iPhone. Data stays on the phone.
 
 - Milestone 1: tabs, themes and saved settings.
-- Milestone 2: gym logging. Routines and a routine library, 46 exercises with how-to pages, a workout
+- Milestone 2: gym logging. Routines and a routine library, 125 exercises with how-to pages and a search screen, a workout
   screen with a tick per set and a rest timer, past workouts, and backup export and import.
 
 How-to text for five exercises comes from the approved mockups. The rest was written by AI and has
@@ -102,3 +102,5 @@ Adam Neumann (Star Shield), Christopher Campbell (Web Red), naraa .in.ub (Night 
 Oskar Kadaksoo (Jade Rage).
 
 Exercise photos are from Pexels. Each photographer is named under the photo on the exercise's page.
+Exercise drawings are from [Everkinetic](https://github.com/everkinetic/data),
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); see `public/exercises/drawings/LICENSE.txt`.

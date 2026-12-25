@@ -1,7 +1,8 @@
 import { useState } from 'react'
-import { EXERCISES, MUSCLES, suggestedLabel, type Muscle } from '../../core/exercises/catalog'
+import { EXERCISES, searchExercises, suggestedLabel, type Muscle } from '../../core/exercises/catalog'
 import { ExThumb } from '../components/ExThumb'
 import { Sheet } from '../components/Sheet'
+import { ExerciseFilter } from './ExerciseFilter'
 
 export function ExercisePicker({ exclude, onAdd, onClose }: {
   exclude: string[]
@@ -13,10 +14,7 @@ export function ExercisePicker({ exclude, onAdd, onClose }: {
   const [picked, setPicked] = useState<string[]>([])
 
   const available = EXERCISES.filter((e) => !exclude.includes(e.id))
-  const q = query.trim().toLowerCase()
-  const rows = available.filter(
-    (e) => (muscle === 'All' || e.muscle === muscle) && (!q || `${e.name} ${e.muscle} ${e.kit}`.toLowerCase().includes(q)),
-  )
+  const rows = searchExercises(available, query, muscle)
   const toggle = (id: string) => setPicked(picked.includes(id) ? picked.filter((p) => p !== id) : [...picked, id])
 
   return (
@@ -26,15 +24,8 @@ export function ExercisePicker({ exclude, onAdd, onClose }: {
         <h1 className="h1-small grow center">Add exercises</h1>
         <span style={{ width: 52 }} />
       </header>
-      <input className="search" type="search" aria-label="Search exercises" placeholder="Search by name, muscle or equipment" value={query} onChange={(e) => setQuery(e.target.value)} />
-      <div className="chips scroll-x">
-        {(['All', ...MUSCLES] as const).map((m) => (
-          <button key={m} className="chip" aria-pressed={m === muscle} onClick={() => setMuscle(m)}>
-            {m} {m === 'All' ? available.length : available.filter((e) => e.muscle === m).length}
-          </button>
-        ))}
-      </div>
-      <h2 className="section">{(muscle === 'All' ? 'All exercises' : muscle)} · {rows.length}{q ? ' matching' : ''}</h2>
+      <ExerciseFilter exercises={available} query={query} onQuery={setQuery} muscle={muscle} onMuscle={setMuscle} />
+      <h2 className="section">{(muscle === 'All' ? 'All exercises' : muscle)} · {rows.length}{query.trim() ? ' matching' : ''}</h2>
       {rows.length === 0 && <p className="card muted">No exercise matches that search.</p>}
       {rows.length > 0 && (
         <div className="card list">

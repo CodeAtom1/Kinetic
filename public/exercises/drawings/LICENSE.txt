@@ -1,0 +1,6 @@
+The drawings in this folder are from Everkinetic (https://github.com/everkinetic/data),
+licensed under Creative Commons Attribution-ShareAlike 4.0 International
+(https://creativecommons.org/licenses/by-sa/4.0/).
+
+Changes: resized, placed on a white square and saved as greyscale JPEG. These adapted
+copies are shared under the same licence.

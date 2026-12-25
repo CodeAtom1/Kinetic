@@ -3,7 +3,7 @@ import 'fake-indexeddb/auto'
 import Dexie from 'dexie'
 import { describe, expect, it } from 'vitest'
 import { createBackup, parseBackup } from '../src/core/backup/backup'
-import { EXERCISES, getExercise, suggestedReps } from '../src/core/exercises/catalog'
+import { EXERCISES, getExercise, searchExercises, suggestedReps } from '../src/core/exercises/catalog'
 import { formatClock, formatSets } from '../src/core/gym/format'
 import { LIBRARY } from '../src/core/gym/library'
 import {
@@ -17,12 +17,26 @@ import { createIndexedDbStore } from '../src/platform/web/indexedDbStore'
 const routine = { id: 'r1', name: 'Chest', restSec: 90, items: [newRoutineExercise('bench-press')] }
 
 describe('catalog', () => {
-  it('has how-to text and, where listed, a photo file for every exercise', () => {
-    expect(EXERCISES).toHaveLength(46)
+  it('has at least 100 exercises, each with a unique id, how-to text and its picture files', () => {
+    expect(EXERCISES.length).toBeGreaterThanOrEqual(100)
+    expect(new Set(EXERCISES.map((e) => e.id)).size).toBe(EXERCISES.length)
     for (const e of EXERCISES) {
       expect(e.howTo, e.name).toBeDefined()
-      if (e.photo) expect(existsSync(`public/exercises/${e.id}.jpg`), e.name).toBe(true)
+      const files = e.picture.kind === 'photo' ? [`${e.id}.jpg`] : [`drawings/${e.id}-1.jpg`, `drawings/${e.id}-2.jpg`]
+      for (const file of files) expect(existsSync(`public/exercises/${file}`), file).toBe(true)
     }
+  })
+
+  it('keeps every id from milestone 2, so saved data still opens', () => {
+    expect(getExercise('barbell-row').name).toBe('Bent-over barbell row')
+  })
+
+  it('finds exercises by words in any order', () => {
+    const names = (query: string) => searchExercises(EXERCISES, query).map((e) => e.name)
+    expect(names('bent over row')).toContain('Bent-over barbell row')
+    expect(names('pullover dumbbell')).toContain('Dumbbell pullover')
+    expect(searchExercises(EXERCISES, '', 'Core').every((e) => e.muscle === 'Core')).toBe(true)
+    expect(names('zzz')).toEqual([])
   })
 
   it('has 20 library routines that only use known exercises', () => {

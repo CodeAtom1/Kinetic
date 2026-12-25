@@ -30,3 +30,4 @@ export function shadedPhoto(id: ThemeId): CSSProperties {
 }
 
 export const exercisePhotoUrl = (id: string) => `${import.meta.env.BASE_URL}exercises/${id}.jpg`
+export const drawingUrl = (id: string, pose: 1 | 2) => `${import.meta.env.BASE_URL}exercises/drawings/${id}-${pose}.jpg`

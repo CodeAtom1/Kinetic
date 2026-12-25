@@ -2,10 +2,9 @@ import { useState } from 'react'
 import { getExercise, SUGGESTED_SETS } from '../../core/exercises/catalog'
 import { formatSet, formatSets, relativeDay } from '../../core/gym/format'
 import { bestSet, exerciseHistory } from '../../core/gym/workout'
-import { ExThumb } from '../components/ExThumb'
 import { PageHeader } from '../components/PageHeader'
 import { Sheet } from '../components/Sheet'
-import { exercisePhotoUrl } from '../theme/themeStyle'
+import { drawingUrl, exercisePhotoUrl } from '../theme/themeStyle'
 import { BenchAnimation } from './BenchAnimation'
 import { useGym } from './GymProvider'
 import { OwnMedia } from './OwnMedia'
@@ -14,7 +13,7 @@ export function ExerciseSheet({ id, onClose }: { id: string; onClose(): void }) 
   const { workouts } = useGym()
   const [tab, setTab] = useState<'Photos' | 'Animation'>('Photos')
   const exercise = getExercise(id)
-  const { howTo } = exercise
+  const { howTo, picture } = exercise
   const sessions = exerciseHistory(workouts, id)
   const best = bestSet(sessions)
   const animated = id === 'bench-press'
@@ -37,15 +36,23 @@ export function ExerciseSheet({ id, onClose }: { id: string; onClose(): void }) 
         )}
         {animated && tab === 'Animation' ? <BenchAnimation /> : (
           <>
-            {exercise.photo ? (
+            {picture.kind === 'photo' ? (
               <>
-                <img className="how-photo" src={exercisePhotoUrl(id)} alt={exercise.name} style={{ objectPosition: exercise.photo.position }} />
-                <p className="muted">Photo: {exercise.photo.credit} on Pexels</p>
+                <img className="how-photo" src={exercisePhotoUrl(id)} alt={exercise.name} style={{ objectPosition: picture.position }} />
+                <p className="muted">Photo: {picture.credit} on Pexels</p>
               </>
             ) : (
               <>
-                <div className="demo"><ExThumb id={id} size={120} /></div>
-                <p className="muted">No matching free photo of this exercise yet.</p>
+                <div className="drawings">
+                  {([1, 2] as const).map((pose) => (
+                    <img key={pose} src={drawingUrl(id, pose)} alt={`${exercise.name}, position ${pose}`} />
+                  ))}
+                </div>
+                {picture.note && <p className="muted">{picture.note}</p>}
+                <p className="muted">
+                  Drawings: <a href="https://github.com/everkinetic/data" target="_blank" rel="noreferrer">Everkinetic</a>,{' '}
+                  <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a>, resized
+                </p>
               </>
             )}
             <OwnMedia exerciseId={id} />

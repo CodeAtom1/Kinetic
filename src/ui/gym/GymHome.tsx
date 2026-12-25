@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { getExercise, suggestedLabel, suggestedReps, SUGGESTED_SETS } from '../../core/exercises/catalog'
+import { EXERCISES, getExercise, suggestedLabel, suggestedReps, SUGGESTED_SETS } from '../../core/exercises/catalog'
 import { relativeDay } from '../../core/gym/format'
 import { LIBRARY, SPLITS, type LibraryRoutine, type Split } from '../../core/gym/library'
 import type { RoutineExercise } from '../../core/gym/types'
@@ -86,6 +86,10 @@ export function GymHome() {
         <h1 className="grow">Gym</h1>
         <button className="primary pill" onClick={() => go('gym/routine')}>+ New routine</button>
       </header>
+      <button className="search-button" onClick={() => go('gym/exercises')}>
+        <Icon path="M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14zM16.5 16.5L21 21" size={18} />
+        Search {EXERCISES.length} exercises
+      </button>
       {active && (
         <button className="primary big" onClick={() => go('gym/workout')}>Resume {active.name}</button>
       )}
