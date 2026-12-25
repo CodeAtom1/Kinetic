@@ -241,6 +241,21 @@ Tomato ketchup|tbsp|17|112|1.3|26|0.2
 Mayonnaise (eggless)|tbsp|15|600|1|8|63
 Papad (roasted)|piece|13|370|25|55|3
 Cooking oil|tbsp|14|884|0|0|100
+Quinoa (dry)|katori|85|368|14|64|6
+Rolled oats (dry)|katori|45|389|17|66|7
+Boiled rajma|katori|130|127|8.7|23|0.5
+Green peas (boiled)|katori|100|84|5.4|16|0.2
+Capsicum|piece|100|20|0.9|4.6|0.2
+Coriander leaves|tbsp|5|23|2.1|3.7|0.5
+Mint leaves|tbsp|5|44|3.3|8|0.7
+Lemon juice|tsp|5|22|0.4|6.9|0.2
+Olive oil|tsp|5|884|0|0|100
+Pumpkin seeds|tbsp|9|559|30|11|49
+Cinnamon powder|tsp|2|247|4|57|1.2
+Cumin powder|tsp|2|375|18|44|22
+Dried oregano|tsp|1|265|9|45|4.3
+Black pepper powder|tsp|2|251|10|46|3.3
+Chilli flakes|tsp|2|318|12|30|17
 `
 
 export const BUILT_IN_DISHES: readonly Dish[] = ROWS.trim().split('\n').map(dishFromRow)

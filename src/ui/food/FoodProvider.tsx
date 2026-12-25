@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 import { BUILT_IN_DISHES } from '../../core/food/dishes'
 import { allDishes } from '../../core/food/food'
+import { seedMeals } from '../../core/food/presets'
 import type { Dish, FoodEntry, Meal, Portion, SavedMeal } from '../../core/food/types'
 import type { KineticStore } from '../../core/storage/KineticStore'
 import { newId } from '../../platform/web/device'
@@ -31,7 +32,11 @@ export function FoodProvider({ store, children }: { store: KineticStore; childre
   const latest = useRef<FoodData>({ log: [], own: [], savedMeals: [] })
 
   useEffect(() => {
-    Promise.all([store.listFood(), store.listDishes(), store.listSavedMeals()]).then(
+    const load = async () => {
+      await seedMeals(store)
+      return Promise.all([store.listFood(), store.listDishes(), store.listSavedMeals()])
+    }
+    load().then(
       ([log, own, savedMeals]) => {
         latest.current = { log, own, savedMeals }
         setData(latest.current)

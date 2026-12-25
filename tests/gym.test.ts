@@ -155,7 +155,7 @@ describe('storage and backup', () => {
     const bad = [
       'hello',
       '{"app":"other"}',
-      JSON.stringify({ ...empty, version: 5 }),
+      JSON.stringify({ ...empty, version: 6 }),
       JSON.stringify({ ...empty, routines: [{ id: 'x' }] }),
       JSON.stringify({ ...empty, media: [{ id: 'm', exerciseId: 'bench-press', kind: 'photo', mime: 'image/svg+xml', base64: 'AAAA' }] }),
     ]

@@ -60,6 +60,7 @@ export async function restoreBackup(store: KineticStore, json: string): Promise<
     profile: backup.profile,
     weights: backup.weights,
     seeded: backup.version >= 3,
+    mealsSeeded: backup.version >= 5,
     foodLog: backup.foodLog,
     dishes: backup.dishes,
     savedMeals: backup.savedMeals,

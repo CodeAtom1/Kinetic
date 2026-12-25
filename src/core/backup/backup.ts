@@ -10,9 +10,10 @@ import { parseSettings, type Settings } from '../settings/settings'
 /**
  * 2 added the body profile, weights and own background picture.
  * 3 is the first with the preset routines among the others.
- * 4 added the food diary, own dishes and saved meals. Older files still open.
+ * 4 added the food diary, own dishes and saved meals.
+ * 5 is the first with the preset meals among the saved ones. Older files still open.
  */
-export const BACKUP_VERSION = 4
+export const BACKUP_VERSION = 5
 
 export interface BackupMedia {
   id: string
@@ -185,7 +186,7 @@ export function parseBackup(json: string): Backup {
   const data = (typeof raw === 'object' && raw !== null ? raw : {}) as Obj
   if (data.app !== 'kinetic') throw new BackupError('This is not a Kinetic backup file.')
   const version = data.version
-  if (typeof version !== 'number' || ![1, 2, 3, BACKUP_VERSION].includes(version)) throw new BackupError('This backup was made by a newer version of the app. Update first.')
+  if (typeof version !== 'number' || ![1, 2, 3, 4, BACKUP_VERSION].includes(version)) throw new BackupError('This backup was made by a newer version of the app. Update first.')
   return {
     app: 'kinetic',
     version,

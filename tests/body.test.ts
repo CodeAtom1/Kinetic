@@ -84,6 +84,6 @@ describe('backup of body data', () => {
     const now = createBackup({ settings: DEFAULT_SETTINGS, routines: [], workouts: [], media: [], profile: person, weights: [], foodLog: [], dishes: [], savedMeals: [] }, 1)
     expect(() => parseBackup(JSON.stringify({ ...now, weights: [{ date: 'soon', kg: 70 }] }))).toThrow()
     expect(() => parseBackup(JSON.stringify({ ...now, background: { mime: 'image/svg+xml', base64: 'AAAA' } }))).toThrow()
-    expect(() => parseBackup(JSON.stringify({ ...now, version: 5 }))).toThrow()
+    expect(() => parseBackup(JSON.stringify({ ...now, version: 6 }))).toThrow()
   })
 })

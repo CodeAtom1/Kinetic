@@ -32,6 +32,8 @@ export interface Snapshot {
   foodLog: FoodEntry[]
   dishes: Dish[]
   savedMeals: SavedMeal[]
+  /** The preset meals are already among them (or were deleted), so do not add them again. */
+  mealsSeeded: boolean
 }
 
 /** Storage port for everything the app saves. */

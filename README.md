@@ -9,8 +9,9 @@ A personal health tracker that runs as a web app (PWA) on your iPhone. Data stay
   a weight log with a trend, and your own background picture. Backups include all of it; backups made
   before this milestone still import.
 - Milestone 4: food. A daily diary (breakfast, lunch, snack, dinner) with calories and macros against your
-  target, 235 vegetarian dishes with katori, bowl, piece or gram servings, your own dishes, recent dishes,
-  saved meals, "same as the day before", and an online search for packaged foods.
+  target, 250 vegetarian dishes and ingredients with katori, bowl, piece or gram servings, your own dishes, recent dishes,
+  saved meals, "same as the day before", and an online search for packaged foods. Seven saved meals from the
+  owner's recipes come ready: written amounts are kept, missing ones are typical amounts.
 
 **Dish values are estimates** for typical home cooking, written by AI and not lab-measured. Recipes vary a lot.
 Open a dish and use "Edit this dish" to correct it.

@@ -2,6 +2,7 @@ import Dexie, { type Table } from 'dexie'
 import { parseProfile } from '../../core/body/profile'
 import { parseWeights } from '../../core/body/weights'
 import { SEEDED_KEY } from '../../core/gym/presets'
+import { MEALS_SEEDED_KEY } from '../../core/food/presets'
 import { isDish, isFoodEntry, isSavedMeal } from '../../core/food/validate'
 import type { FoodEntry } from '../../core/food/types'
 import type { Routine, Workout } from '../../core/gym/types'
@@ -83,6 +84,7 @@ export function createIndexedDbStore(name = 'kinetic'): KineticStore {
         await set(PROFILE_KEY, snapshot.profile)
         await set(WEIGHTS_KEY, snapshot.weights)
         if (snapshot.seeded) await set(SEEDED_KEY, true)
+        if (snapshot.mealsSeeded) await set(MEALS_SEEDED_KEY, true)
         if (snapshot.background) await set(BACKGROUND_KEY, snapshot.background)
         await db.routines.bulkAdd(snapshot.routines)
         await db.workouts.bulkAdd(snapshot.workouts)

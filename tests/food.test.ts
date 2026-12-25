@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { parseBackup } from '../src/core/backup/backup'
 import { BUILT_IN_DISHES } from '../src/core/food/dishes'
 import { allDishes, entriesOn, portionLabel, previousMeal, recentPortions, searchDishes, servings, totals } from '../src/core/food/food'
+import { PRESET_MEALS, seedMeals } from '../src/core/food/presets'
 import { parseSearch, searchUrl } from '../src/core/food/online'
 import type { FoodEntry, Portion } from '../src/core/food/types'
 import { isDish } from '../src/core/food/validate'
@@ -95,5 +96,28 @@ describe('food storage and backup', () => {
     const store = createIndexedDbStore('food-bad')
     const good = JSON.parse(await (await buildBackupFile(store)).text())
     expect(() => parseBackup(JSON.stringify({ ...good, foodLog: [{ id: 'x' }] }))).toThrow()
+  })
+})
+
+describe('preset meals', () => {
+  it('have believable totals', () => {
+    expect(PRESET_MEALS).toHaveLength(7)
+    for (const meal of PRESET_MEALS) {
+      const { kcal } = totals(meal.items)
+      expect(kcal, meal.name).toBeGreaterThan(300)
+      expect(kcal, meal.name).toBeLessThan(1000)
+    }
+  })
+
+  it('are added once, and stay deleted', async () => {
+    const store = createIndexedDbStore('meals-seed')
+    await seedMeals(store)
+    expect(await store.listSavedMeals()).toHaveLength(7)
+    await store.saveSavedMeals([])
+    await seedMeals(store)
+    const copy = createIndexedDbStore('meals-copy')
+    await restoreBackup(copy, await (await buildBackupFile(store)).text())
+    await seedMeals(copy)
+    expect(await copy.listSavedMeals()).toEqual([])
   })
 })
