@@ -1,4 +1,5 @@
 import type { Profile } from '../body/profile'
+import type { Dish, FoodEntry, SavedMeal } from '../food/types'
 import type { WeightEntry } from '../body/weights'
 import type { Routine, Workout } from '../gym/types'
 import type { KeyValueStore } from './KeyValueStore'
@@ -28,6 +29,9 @@ export interface Snapshot {
   background?: Picture
   /** False for data saved before the preset routines existed, so they get added. */
   seeded: boolean
+  foodLog: FoodEntry[]
+  dishes: Dish[]
+  savedMeals: SavedMeal[]
 }
 
 /** Storage port for everything the app saves. */
@@ -51,6 +55,14 @@ export interface KineticStore extends KeyValueStore {
   saveWeights(weights: WeightEntry[]): Promise<void>
   getBackground(): Promise<Picture | undefined>
   setBackground(picture: Picture | undefined): Promise<void>
+  listFood(): Promise<FoodEntry[]>
+  saveFood(entries: FoodEntry[]): Promise<void>
+  deleteFood(id: string): Promise<void>
+  /** The user's own dishes, including their edits of built-in ones. */
+  listDishes(): Promise<Dish[]>
+  saveDishes(dishes: Dish[]): Promise<void>
+  listSavedMeals(): Promise<SavedMeal[]>
+  saveSavedMeals(meals: SavedMeal[]): Promise<void>
   /** Replaces everything, all or nothing. */
   replaceAll(snapshot: Snapshot): Promise<void>
 }

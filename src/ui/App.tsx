@@ -4,6 +4,7 @@ import { useBody } from './body/BodyProvider'
 import { WeightScreen } from './body/WeightScreen'
 import { Backdrop } from './components/Backdrop'
 import { TabBar } from './components/TabBar'
+import { useFood } from './food/FoodProvider'
 import { useGym } from './gym/GymProvider'
 import { GymRouter } from './gym/GymRouter'
 import { useRoute } from './routes'
@@ -21,6 +22,7 @@ export function App() {
   const { settings, storageError } = useSettings()
   const gym = useGym()
   const body = useBody()
+  const food = useFood()
   const theme = getTheme(settings.themeId)
   const route = useRoute()
   const tab = tabOf(route[0])
@@ -41,7 +43,7 @@ export function App() {
       {theme.hasBackdrop && settings.background === 'photo' && <Backdrop themeId={theme.id} />}
       {ownPhoto && <Backdrop photo={ownPhoto} />}
       <main className={subPage ? 'screen screen-sub' : 'screen'}>
-        {(storageError || gym.storageError || body.storageError) && (
+        {(storageError || gym.storageError || body.storageError || food.storageError) && (
           <p className="card" role="alert">
             Could not use this phone's storage. Changes may not be saved. Private Browsing can cause this.
           </p>

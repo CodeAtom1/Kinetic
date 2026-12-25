@@ -8,6 +8,12 @@ A personal health tracker that runs as a web app (PWA) on your iPhone. Data stay
 - Milestone 3: body and goals. Height, weight, age and activity, BMI, a daily calorie and macro target,
   a weight log with a trend, and your own background picture. Backups include all of it; backups made
   before this milestone still import.
+- Milestone 4: food. A daily diary (breakfast, lunch, snack, dinner) with calories and macros against your
+  target, 235 vegetarian dishes with katori, bowl, piece or gram servings, your own dishes, recent dishes,
+  saved meals, "same as the day before", and an online search for packaged foods.
+
+**Dish values are estimates** for typical home cooking, written by AI and not lab-measured. Recipes vary a lot.
+Open a dish and use "Edit this dish" to correct it.
 
 The calorie target uses the Mifflin–St Jeor formula with an activity factor and your weekly pace. It is
 a general estimate, not medical advice. It will not go below 1,200 kcal (female) or 1,500 kcal (male),
@@ -95,6 +101,13 @@ For React Native + Expo later: keep `src/core`, write a new `KeyValueStore`
 (see `src/core/storage`), and rebuild `src/ui`.
 
 `npm run typecheck` checks `src/core` without browser types, and a test stops it from importing packages.
+
+## Online food search
+
+Only when you tap "Search packaged foods online", the app sends the words you typed to
+[Open Food Facts](https://openfoodfacts.org) (data under the ODbL, entered by volunteers, so check the packet).
+It needs internet and no key. The service limits how often you can search. A product you log is kept on the
+phone. Products marked as non-vegetarian there are hidden, but that marking can be missing or wrong.
 
 ## API keys
 

@@ -81,9 +81,9 @@ describe('backup of body data', () => {
   it('still opens a milestone 2 backup, and rejects bad body data', () => {
     const old = { app: 'kinetic', version: 1, exportedAt: 1, settings: DEFAULT_SETTINGS, routines: [], workouts: [], media: [] }
     expect(parseBackup(JSON.stringify(old))).toMatchObject({ profile: DEFAULT_PROFILE, weights: [] })
-    const now = createBackup({ settings: DEFAULT_SETTINGS, routines: [], workouts: [], media: [], profile: person, weights: [] }, 1)
+    const now = createBackup({ settings: DEFAULT_SETTINGS, routines: [], workouts: [], media: [], profile: person, weights: [], foodLog: [], dishes: [], savedMeals: [] }, 1)
     expect(() => parseBackup(JSON.stringify({ ...now, weights: [{ date: 'soon', kg: 70 }] }))).toThrow()
     expect(() => parseBackup(JSON.stringify({ ...now, background: { mime: 'image/svg+xml', base64: 'AAAA' } }))).toThrow()
-    expect(() => parseBackup(JSON.stringify({ ...now, version: 4 }))).toThrow()
+    expect(() => parseBackup(JSON.stringify({ ...now, version: 5 }))).toThrow()
   })
 })

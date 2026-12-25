@@ -2,6 +2,8 @@ import Dexie, { type Table } from 'dexie'
 import { parseProfile } from '../../core/body/profile'
 import { parseWeights } from '../../core/body/weights'
 import { SEEDED_KEY } from '../../core/gym/presets'
+import { isDish, isFoodEntry, isSavedMeal } from '../../core/food/validate'
+import type { FoodEntry } from '../../core/food/types'
 import type { Routine, Workout } from '../../core/gym/types'
 import type { KineticStore, MediaItem, Picture } from '../../core/storage/KineticStore'
 
@@ -15,18 +17,22 @@ const ACTIVE_KEY = 'activeWorkout'
 const PROFILE_KEY = 'profile'
 const WEIGHTS_KEY = 'weights'
 const BACKGROUND_KEY = 'background'
+const DISHES_KEY = 'dishes'
+const MEALS_KEY = 'savedMeals'
 
 class KineticDb extends Dexie {
   keyValue!: Table<Row, string>
   routines!: Table<Routine, string>
   workouts!: Table<Workout, string>
   media!: Table<MediaItem, string>
+  food!: Table<FoodEntry, string>
 
   constructor(name: string) {
     super(name)
     // Never edit a released version; add the next number instead.
     this.version(1).stores({ keyValue: 'key' })
     this.version(2).stores({ routines: 'id', workouts: 'id, startedAt', media: 'id, exerciseId' })
+    this.version(3).stores({ food: 'id, date' })
   }
 }
 
@@ -35,6 +41,11 @@ export function createIndexedDbStore(name = 'kinetic'): KineticStore {
   const get = async (key: string) => (await db.keyValue.get(key))?.value
   const set = async (key: string, value: unknown) => {
     await db.keyValue.put({ key, value })
+  }
+
+  const list = async <T>(key: string, is: (v: unknown) => v is T): Promise<T[]> => {
+    const value = await get(key)
+    return Array.isArray(value) ? value.filter(is) : []
   }
 
   return {
@@ -58,9 +69,16 @@ export function createIndexedDbStore(name = 'kinetic'): KineticStore {
     saveWeights: (weights) => set(WEIGHTS_KEY, weights),
     getBackground: async () => (await get(BACKGROUND_KEY)) as Picture | undefined,
     setBackground: (picture) => (picture ? set(BACKGROUND_KEY, picture) : db.keyValue.delete(BACKGROUND_KEY)),
+    listFood: async () => (await db.food.toArray()).filter(isFoodEntry),
+    saveFood: async (entries) => void (await db.food.bulkPut(entries)),
+    deleteFood: (id) => db.food.delete(id),
+    listDishes: () => list(DISHES_KEY, isDish),
+    saveDishes: (dishes) => set(DISHES_KEY, dishes),
+    listSavedMeals: () => list(MEALS_KEY, isSavedMeal),
+    saveSavedMeals: (meals) => set(MEALS_KEY, meals),
     replaceAll: (snapshot) =>
-      db.transaction('rw', [db.keyValue, db.routines, db.workouts, db.media], async () => {
-        await Promise.all([db.keyValue.clear(), db.routines.clear(), db.workouts.clear(), db.media.clear()])
+      db.transaction('rw', [db.keyValue, db.routines, db.workouts, db.media, db.food], async () => {
+        await Promise.all([db.keyValue.clear(), db.routines.clear(), db.workouts.clear(), db.media.clear(), db.food.clear()])
         await set(SETTINGS_KEY, snapshot.settings)
         await set(PROFILE_KEY, snapshot.profile)
         await set(WEIGHTS_KEY, snapshot.weights)
@@ -69,6 +87,9 @@ export function createIndexedDbStore(name = 'kinetic'): KineticStore {
         await db.routines.bulkAdd(snapshot.routines)
         await db.workouts.bulkAdd(snapshot.workouts)
         await db.media.bulkAdd(snapshot.media)
+        await db.food.bulkAdd(snapshot.foodLog)
+        await set(DISHES_KEY, snapshot.dishes)
+        await set(MEALS_KEY, snapshot.savedMeals)
       }),
   }
 }

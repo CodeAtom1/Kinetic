@@ -1,15 +1,18 @@
 import { parseProfile, parseTargets, type Profile } from '../body/profile'
 import { isWeightEntry, parseWeights, type WeightEntry } from '../body/weights'
 import { isExerciseId } from '../exercises/catalog'
+import type { Dish, FoodEntry, SavedMeal } from '../food/types'
+import { isDish, isFoodEntry, isSavedMeal } from '../food/validate'
 import type { Routine, RoutineExercise, Workout, WorkoutExercise } from '../gym/types'
 import { MAX_SETS } from '../gym/workout'
 import { parseSettings, type Settings } from '../settings/settings'
 
 /**
  * 2 added the body profile, weights and own background picture.
- * 3 is the first with the preset routines among the others. Older files still open.
+ * 3 is the first with the preset routines among the others.
+ * 4 added the food diary, own dishes and saved meals. Older files still open.
  */
-export const BACKUP_VERSION = 3
+export const BACKUP_VERSION = 4
 
 export interface BackupMedia {
   id: string
@@ -31,6 +34,9 @@ export interface Backup {
   profile: Profile
   weights: WeightEntry[]
   background?: { mime: string; base64: string }
+  foodLog: FoodEntry[]
+  dishes: Dish[]
+  savedMeals: SavedMeal[]
 }
 
 export const MEDIA_TYPES = {
@@ -162,6 +168,12 @@ function weights(v: unknown): WeightEntry[] {
   return parseWeights(all)
 }
 
+function every<T>(v: unknown, is: (item: unknown) => item is T, what: string): T[] {
+  const all = list(v, what)
+  check(all.every(is), what)
+  return all as T[]
+}
+
 /** Checks the whole file before anything is replaced. Throws with a message fit to show. */
 export function parseBackup(json: string): Backup {
   let raw: unknown
@@ -173,7 +185,7 @@ export function parseBackup(json: string): Backup {
   const data = (typeof raw === 'object' && raw !== null ? raw : {}) as Obj
   if (data.app !== 'kinetic') throw new BackupError('This is not a Kinetic backup file.')
   const version = data.version
-  if (version !== 1 && version !== 2 && version !== BACKUP_VERSION) throw new BackupError('This backup was made by a newer version of the app. Update first.')
+  if (typeof version !== 'number' || ![1, 2, 3, BACKUP_VERSION].includes(version)) throw new BackupError('This backup was made by a newer version of the app. Update first.')
   return {
     app: 'kinetic',
     version,
@@ -185,5 +197,12 @@ export function parseBackup(json: string): Backup {
     ...(version === 1
       ? { profile: parseProfile(undefined), weights: [] }
       : { profile: profile(data.profile), weights: weights(data.weights), background: background(data.background) }),
+    ...(version < 4
+      ? { foodLog: [], dishes: [], savedMeals: [] }
+      : {
+          foodLog: every(data.foodLog, isFoodEntry, 'food diary'),
+          dishes: every(data.dishes, isDish, 'your dishes'),
+          savedMeals: every(data.savedMeals, isSavedMeal, 'saved meals'),
+        }),
   }
 }

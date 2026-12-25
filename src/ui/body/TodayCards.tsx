@@ -1,7 +1,9 @@
 import { bmi, dailyTargets } from '../../core/body/estimate'
 import { latestWeight, weightChange } from '../../core/body/weights'
-import { daysBetween } from '../../core/dates/dayKey'
+import { dayKey, daysBetween } from '../../core/dates/dayKey'
+import { entriesOn, totals } from '../../core/food/food'
 import { Card } from '../components/Card'
+import { useFood } from '../food/FoodProvider'
 import { go } from '../routes'
 import { useBody } from './BodyProvider'
 import { keyLabel, signed, thousands } from './format'
@@ -9,21 +11,19 @@ import { WeightChart } from './WeightChart'
 
 export function CaloriesCard() {
   const { profile, weights } = useBody()
+  const { log } = useFood()
   const targets = dailyTargets(profile, latestWeight(weights)?.kg)
+  const eaten = totals(entriesOn(log, dayKey(new Date())))
   return (
     <Card title="Calories">
-      {targets ? (
-        <>
-          <div className="target-kcal">{thousands(targets.kcal)} kcal</div>
-          <p className="muted">Daily target · Protein {targets.protein} g · Carbs {targets.carbs} g · Fat {targets.fat} g</p>
-          <p className="muted">Food logging arrives in a later milestone.</p>
-        </>
-      ) : (
-        <>
-          <p className="muted">Add your details to get a daily target.</p>
-          <button className="secondary" onClick={() => go('me')}>Set up in Me</button>
-        </>
-      )}
+      <div className="target-kcal">{thousands(eaten.kcal)} <span className="muted">{targets ? `of ${thousands(targets.kcal)} kcal` : 'kcal eaten'}</span></div>
+      <p className="muted">
+        {targets
+          ? `Protein ${eaten.protein}/${targets.protein} g · Carbs ${eaten.carbs}/${targets.carbs} g · Fat ${eaten.fat}/${targets.fat} g`
+          : `Protein ${eaten.protein} g · Carbs ${eaten.carbs} g · Fat ${eaten.fat} g`}
+      </p>
+      <button className="secondary" onClick={() => go('food')}>Log food</button>
+      {!targets && <button className="link" onClick={() => go('me')}>Set up a daily target in Me</button>}
     </Card>
   )
 }

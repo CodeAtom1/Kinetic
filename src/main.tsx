@@ -5,6 +5,7 @@ import { registerSW } from 'virtual:pwa-register'
 import { createIndexedDbStore, requestPersistentStorage } from './platform/web/indexedDbStore'
 import { App } from './ui/App'
 import { BodyProvider } from './ui/body/BodyProvider'
+import { FoodProvider } from './ui/food/FoodProvider'
 import { GymProvider } from './ui/gym/GymProvider'
 import { SettingsProvider } from './ui/SettingsProvider'
 import './ui/theme/app.css'
@@ -21,7 +22,9 @@ createRoot(document.getElementById('root')!).render(
     <SettingsProvider store={store}>
       <GymProvider store={store}>
         <BodyProvider store={store}>
-          <App />
+          <FoodProvider store={store}>
+            <App />
+          </FoodProvider>
         </BodyProvider>
       </GymProvider>
     </SettingsProvider>
