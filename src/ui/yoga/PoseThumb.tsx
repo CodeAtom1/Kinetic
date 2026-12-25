@@ -1,3 +1,4 @@
+import { PICTURES } from '../../core/yoga/pictures'
 import type { Pose } from '../../core/yoga/poses'
 import { Icon } from '../components/Icon'
 
@@ -15,7 +16,17 @@ const ICONS: Record<Pose['category'], string> = {
   Pranayama: 'M12 3a2 2 0 1 0 0 4a2 2 0 1 0 0-4M12 7.5v6M5 19c2-5 12-5 14 0M4 9h3M17 9h3',
 }
 
+export const pictureUrl = (file: string) => `${import.meta.env.BASE_URL}yoga/${file}`
+
 export function PoseThumb({ pose, size = 44 }: { pose: Pose; size?: number }) {
+  const picture = PICTURES[pose.id]
+  if (picture) {
+    return (
+      <span className="pose-thumb photo" style={{ width: size, height: size }} aria-hidden="true">
+        <img src={pictureUrl(picture.file)} alt="" loading="lazy" />
+      </span>
+    )
+  }
   return (
     <span className="pose-thumb" style={{ width: size, height: size }} aria-hidden="true">
       <Icon path={ICONS[pose.category]} size={Math.round(size * 0.6)} />

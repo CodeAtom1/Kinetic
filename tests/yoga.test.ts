@@ -1,5 +1,7 @@
 import 'fake-indexeddb/auto'
+import { existsSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
+import { PICTURES } from '../src/core/yoga/pictures'
 import { parseBackup } from '../src/core/backup/backup'
 import { POSES, isPoseId } from '../src/core/yoga/poses'
 import { PRESET_SESSIONS, clock, holdLabel, isPractice, isSession, newItem, seedSessions, startPractice, stepsOf, totalSeconds } from '../src/core/yoga/session'
@@ -54,5 +56,15 @@ describe('yoga storage and backup', () => {
     await restoreBackup(store, JSON.stringify(old))
     await seedSessions(store)
     expect(await store.listSessions()).toHaveLength(3)
+  })
+})
+
+describe('pose pictures', () => {
+  it('exist for listed poses and are credited', () => {
+    for (const [id, picture] of Object.entries(PICTURES)) {
+      expect(isPoseId(id), id).toBe(true)
+      expect(existsSync(`public/yoga/${picture!.file}`), id).toBe(true)
+      expect(picture!.creator && picture!.license && picture!.sourceUrl, id).toBeTruthy()
+    }
   })
 })

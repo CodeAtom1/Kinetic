@@ -57,6 +57,7 @@ export function PracticeScreen() {
         <section className="card guided" aria-live="polite">
           <span className="muted">{timer.phase === 'ready' ? 'Get ready' : 'Hold'}{step.side ? ` · ${step.side} side` : ''}{current.rounds > 1 ? ` · round ${step.round} of ${current.rounds}` : ''}</span>
           <b className="guided-name">{getPose(current.poseId).name}</b>
+          <PoseThumb pose={getPose(current.poseId)} size={132} />
           <span className={timer.phase === 'ready' ? 'guided-time muted' : 'guided-time'}>{clock(left)}</span>
           <div className="guided-buttons">
             {timer.pausedMs === undefined

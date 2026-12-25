@@ -1,0 +1,57 @@
+Yoga pictures. Photos were resized from the originals; no other changes.
+Photo details were taken from https://github.com/sokareem/yoga-visualizer (public/data/poses.json).
+
+cat-cow.jpg: Mary O'Neill, Public domain https://creativecommons.org/publicdomain/mark/1.0/ https://commons.wikimedia.org/wiki/File:Yoga_at_Your_Park_-_Bidalasana.jpg
+tadasana.jpg: Kennguru, CC BY 3.0 https://creativecommons.org/licenses/by/3.0 https://commons.wikimedia.org/wiki/File:Tadasana_Yoga-Asana_Nina-Mel.jpg
+utkatasana.jpg: Kennguru, CC BY 3.0 https://creativecommons.org/licenses/by/3.0 https://commons.wikimedia.org/wiki/File:Utkatasana_Yoga-Asana_Nina-Mel.jpg
+virabhadrasana-1.jpg: Lilianwhite, CC BY 4.0 https://creativecommons.org/licenses/by/4.0 https://commons.wikimedia.org/wiki/File:Rocket-yoga-01-1200px.jpg
+virabhadrasana-2.jpg: lululemon athletica, CC BY 2.0 https://creativecommons.org/licenses/by/2.0 https://commons.wikimedia.org/wiki/File:Virabhadrasana_II_-_Warrior_II_Pose.jpg
+parsvakonasana.jpg: Kennguru, CC BY 3.0 https://creativecommons.org/licenses/by/3.0 https://commons.wikimedia.org/wiki/File:Utthita-Parshvakonasana_Yoga-Asana_Nina-Mel.jpg
+vrikshasana.jpg: U.S. Fleet Forces Command, Public domain https://creativecommons.org/publicdomain/mark/1.0/ https://www.flickr.com/photos/140191733@N05/41534623324
+garudasana.jpg: lululemon athletica, CC BY 2.0 https://creativecommons.org/licenses/by/2.0 https://commons.wikimedia.org/wiki/File:Garu%E1%B8%8D%C4%81sana_-_Eagle_Pose_2_in_side_view.jpg
+natarajasana.jpg: Kennguru, CC BY 3.0 https://creativecommons.org/licenses/by/3.0 https://commons.wikimedia.org/wiki/File:Natarajasana_Yoga-Asana_Nina-Mel.jpg
+bhujangasana.jpg: Kennguru, CC BY 3.0 https://creativecommons.org/licenses/by/3.0 https://commons.wikimedia.org/wiki/File:Bhujangasana_Yoga-Asana_Nina-Mel.jpg
+salabhasana.jpg: Nikiwiki242, CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 https://commons.wikimedia.org/wiki/File:Salabhasana_(cropped).jpg
+dhanurasana.jpg: Joseph RENGER, CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0 https://commons.wikimedia.org/wiki/File:Dhanurasana.jpg
+setu-bandhasana.jpg: Rutvi Bhimani, CC BY 4.0 https://creativecommons.org/licenses/by/4.0 https://commons.wikimedia.org/wiki/File:Setubandhasan.jpg
+ustrasana.jpg: lululemon athletica, CC BY 2.0 https://creativecommons.org/licenses/by/2.0 https://commons.wikimedia.org/wiki/File:Ustrasana_-_Camel_Pose.jpg
+uttanasana.jpg: Yogini Asha, CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 https://commons.wikimedia.org/wiki/File:Uttanasana...jpg
+adho-mukha-svanasana.jpg: Joshua Tree National Park, Public domain https://creativecommons.org/publicdomain/mark/1.0/ https://www.flickr.com/photos/115357548@N08/50696210552
+balasana.jpg: Joshua Tree National Park, Public domain https://creativecommons.org/publicdomain/mark/1.0/ https://www.flickr.com/photos/115357548@N08/50696199372
+baddha-konasana.jpg: Nicholas_T, CC0 https://creativecommons.org/publicdomain/zero/1.0/ https://www.flickr.com/photos/14922165@N00/49927866068
+vajrasana.jpg: Biswarup Ganguly, CC BY 3.0 https://creativecommons.org/licenses/by/3.0 https://commons.wikimedia.org/wiki/File:S_Selvaraj_in_Vajrasana_-_Kolkata_2017-06-21_2406.JPG
+eka-pada-rajakapotasana.jpg: lululemon athletica, CC BY 2.0 https://creativecommons.org/licenses/by/2.0 https://commons.wikimedia.org/wiki/File:Eka_Pada_Rajakapotasana_-_One_Legged_Royal_Pigeon_Pose.jpg
+ardha-matsyendrasana.jpg: Kennguru, CC BY 3.0 https://creativecommons.org/licenses/by/3.0 https://commons.wikimedia.org/wiki/File:Ardha-Matsyendrasana_Yoga-Asana_Nina-Mel.jpg
+supta-matsyendrasana.jpg: Yoga Visualizer project, MIT https://github.com/sokareem/yoga-visualizer
+viparita-karani.jpg: Kennguru, CC BY 3.0 https://creativecommons.org/licenses/by/3.0 https://commons.wikimedia.org/wiki/File:Viparita-Karani_Yoga-Asana_Nina-Mel.jpg
+sarvangasana.jpg: Robin Lambrecht, CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 https://commons.wikimedia.org/wiki/File:Sarvangasana,_Julija_Zora_Mazover,_2022.jpg
+shavasana.jpg: Alintoft, Public domain https://creativecommons.org/publicdomain/mark/1.0/ https://commons.wikimedia.org/wiki/File:Helen_yoga2.jpg
+trikonasana.svg: Alexandre C. (Yoga API), CC0 https://creativecommons.org/publicdomain/zero/1.0/ https://github.com/alexcumplido/yoga-api
+paschimottanasana.svg: Alexandre C. (Yoga API), CC0 https://creativecommons.org/publicdomain/zero/1.0/ https://github.com/alexcumplido/yoga-api
+
+Licence of the Yoga Visualizer illustration (supta-matsyendrasana.jpg):
+
+MIT License
+
+Copyright (c) 2026 Yoga Visualizer contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Note: this license covers the code. The pose data under public/data/ is released
+separately under Creative Commons Attribution 4.0 (CC BY 4.0).

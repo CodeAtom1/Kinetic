@@ -12,6 +12,9 @@ A personal health tracker that runs as a web app (PWA) on your iPhone. Data stay
   target, 250 vegetarian dishes and ingredients with katori, bowl, piece or gram servings, your own dishes, recent dishes,
   saved meals, "same as the day before", and an online search for packaged foods. Seven saved meals from the
   owner's recipes come ready: written amounts are kept, missing ones are typical amounts.
+- Milestone 5: yoga. 31 poses, three starter sessions that you can edit, clone or delete, a guided timer that
+  counts down every hold and side, notes, past sessions, and a card on Today. The how-to steps were written
+  by AI and have **not been checked by a yoga teacher**.
 
 **Dish values are estimates** for typical home cooking, written by AI and not lab-measured. Recipes vary a lot.
 Open a dish and use "Edit this dish" to correct it.
@@ -125,3 +128,8 @@ Oskar Kadaksoo (Jade Rage).
 Exercise photos are from Pexels. Each photographer is named under the photo on the exercise's page.
 Exercise drawings are from [Everkinetic](https://github.com/everkinetic/data),
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); see `public/exercises/drawings/LICENSE.txt`.
+
+Yoga pictures are openly licensed (CC0, public domain, CC BY, CC BY-SA, and one MIT drawing). Each is
+credited in the app under the picture; see `public/yoga/LICENSE.txt`. The photo credits come from the
+[Yoga Visualizer](https://github.com/sokareem/yoga-visualizer) project and the two drawings' CC0 licence
+from [Yoga API](https://github.com/alexcumplido/yoga-api); neither was rechecked at the original source.

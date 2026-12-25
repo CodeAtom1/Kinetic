@@ -1,13 +1,26 @@
+import { PICTURES } from '../../core/yoga/pictures'
 import { getPose } from '../../core/yoga/poses'
 import { MAX_HOLD, MAX_ROUNDS, MIN_HOLD, clock, type SessionItem } from '../../core/yoga/session'
+import { pictureUrl } from './PoseThumb'
 
 /** Hold time, rounds, a note and the how-to steps for one pose. */
 export function PoseControls({ item, onChange }: { item: SessionItem; onChange(change: Partial<SessionItem>): void }) {
   const pose = getPose(item.poseId)
+  const picture = PICTURES[pose.id]
   const step = item.holdSec >= 120 ? 30 : 5
   const hold = (next: number) => onChange({ holdSec: Math.min(MAX_HOLD, Math.max(MIN_HOLD, next)) })
   return (
     <div className="pose-controls">
+      {picture && (
+        <figure className="pose-picture">
+          <img src={pictureUrl(picture.file)} alt={`${pose.english}, ${pose.name}`} />
+          <figcaption>
+            <a href={picture.sourceUrl} target="_blank" rel="noreferrer">{picture.creator}</a>
+            {' · '}
+            {picture.licenseUrl ? <a href={picture.licenseUrl} target="_blank" rel="noreferrer">{picture.license}</a> : picture.license}
+          </figcaption>
+        </figure>
+      )}
       <div className="row">
         <span className="muted pose-label">Hold</span>
         <div className="stepper">
