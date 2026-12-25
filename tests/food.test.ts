@@ -55,14 +55,14 @@ describe('diary', () => {
 describe('online search results', () => {
   it('sends only the search words', () => {
     const url = new URL(searchUrl('paneer & peas'))
-    expect(url.hostname).toBe('world.openfoodfacts.org')
-    expect(url.searchParams.get('search_terms')).toBe('paneer & peas')
+    expect(url.hostname).toBe('search.openfoodfacts.org')
+    expect(url.searchParams.get('q')).toBe('paneer & peas')
   })
 
   it('keeps usable vegetarian products and drops the rest', () => {
-    const product = (code: string, extra: object) => ({ code, product_name: 'Khakhra', brands: 'Acme, Other', nutriments: { 'energy-kcal_100g': 420, proteins_100g: '12' }, ...extra })
+    const product = (code: string, extra: object) => ({ code, product_name: 'Khakhra', brands: ['xx:Acme', 'Other'], nutriments: { 'energy-kcal_100g': 420, proteins_100g: '12' }, ...extra })
     const found = parseSearch({
-      products: [
+      hits: [
         product('890100', { serving_quantity: '25' }),
         product('890101', { ingredients_analysis_tags: ['en:non-vegetarian'] }),
         product('890102', { nutriments: {} }),

@@ -3,15 +3,12 @@ import type { Dish, Unit } from './types'
 /** Open Food Facts (openfoodfacts.org), data under the Open Database Licence. */
 export function searchUrl(query: string): string {
   const params = {
-    search_terms: query,
-    search_simple: '1',
-    action: 'process',
-    json: '1',
+    q: query,
     page_size: '30',
     fields: 'code,product_name,brands,serving_quantity,nutriments,ingredients_analysis_tags',
   }
   const text = Object.entries(params).map(([key, value]) => `${key}=${encodeURIComponent(value)}`).join('&')
-  return `https://world.openfoodfacts.org/cgi/search.pl?${text}`
+  return `https://search.openfoodfacts.org/search?${text}`
 }
 
 type Obj = Record<string, unknown>
@@ -26,7 +23,7 @@ const number = (v: unknown, max: number): number | undefined => {
  * Anyone can edit that database, so every field is checked.
  */
 export function parseSearch(response: unknown): Dish[] {
-  const products = obj(response).products
+  const products = obj(response).hits
   if (!Array.isArray(products)) return []
   const dishes = new Map<string, Dish>()
   for (const raw of products) {
@@ -38,7 +35,9 @@ export function parseSearch(response: unknown): Dish[] {
     if (!code || !title || kcal === undefined) continue
     const tags = Array.isArray(p.ingredients_analysis_tags) ? p.ingredients_analysis_tags : []
     if (tags.includes('en:non-vegetarian')) continue
-    const brand = typeof p.brands === 'string' ? p.brands.split(',')[0].trim() : ''
+    const first: unknown = Array.isArray(p.brands) ? p.brands[0] : typeof p.brands === 'string' ? p.brands.split(',')[0] : ''
+    // Brands may carry a language prefix, such as "xx:Amul".
+    const brand = typeof first === 'string' ? first.replace(/^[a-z]{2}:/, '').trim() : ''
     const serving = number(p.serving_quantity, 2000)
     const unit: Unit = 'serving'
     dishes.set(code, {
