@@ -1,9 +1,12 @@
+import { parseProfile, parseTargets, type Profile } from '../body/profile'
+import { isWeightEntry, parseWeights, type WeightEntry } from '../body/weights'
 import { isExerciseId } from '../exercises/catalog'
 import type { Routine, RoutineExercise, Workout, WorkoutExercise } from '../gym/types'
 import { MAX_SETS } from '../gym/workout'
 import { parseSettings, type Settings } from '../settings/settings'
 
-export const BACKUP_VERSION = 1
+/** 2 added the body profile, weights and own background picture. Version 1 files still open. */
+export const BACKUP_VERSION = 2
 
 export interface BackupMedia {
   id: string
@@ -21,6 +24,9 @@ export interface Backup {
   routines: Routine[]
   workouts: Workout[]
   media: BackupMedia[]
+  profile: Profile
+  weights: WeightEntry[]
+  background?: { mime: string; base64: string }
 }
 
 export const MEDIA_TYPES = {
@@ -122,9 +128,34 @@ function media(v: unknown): BackupMedia {
   check(kind === 'photo' || kind === 'video', 'picture type')
   const mime = text(m.mime, 'picture type')
   check((MEDIA_TYPES[kind as 'photo' | 'video'] as readonly string[]).includes(mime), 'picture type')
-  const base64 = text(m.base64, 'picture data')
-  check(/^[A-Za-z0-9+/]+={0,2}$/.test(base64), 'picture data')
+  const base64 = base64Text(m.base64)
   return { id: text(m.id, 'picture id'), exerciseId: exercise(m.exerciseId), kind: kind as 'photo' | 'video', mime, base64 }
+}
+
+function base64Text(v: unknown): string {
+  const value = text(v, 'picture data')
+  check(/^[A-Za-z0-9+/]+={0,2}$/.test(value), 'picture data')
+  return value
+}
+
+function background(v: unknown): Backup['background'] {
+  if (v === undefined) return undefined
+  const b = obj(v, 'background')
+  const mime = text(b.mime, 'picture type')
+  check((MEDIA_TYPES.photo as readonly string[]).includes(mime), 'picture type')
+  return { mime, base64: base64Text(b.base64) }
+}
+
+function profile(v: unknown): Profile {
+  const raw = obj(v, 'body details')
+  check(raw.own === undefined || parseTargets(raw.own) !== undefined, 'your own target')
+  return parseProfile(raw)
+}
+
+function weights(v: unknown): WeightEntry[] {
+  const all = list(v, 'weights')
+  check(all.every(isWeightEntry), 'weights')
+  return parseWeights(all)
 }
 
 /** Checks the whole file before anything is replaced. Throws with a message fit to show. */
@@ -137,7 +168,7 @@ export function parseBackup(json: string): Backup {
   }
   const data = (typeof raw === 'object' && raw !== null ? raw : {}) as Obj
   if (data.app !== 'kinetic') throw new BackupError('This is not a Kinetic backup file.')
-  if (data.version !== BACKUP_VERSION) throw new BackupError('This backup was made by a newer version of the app. Update first.')
+  if (data.version !== 1 && data.version !== BACKUP_VERSION) throw new BackupError('This backup was made by a newer version of the app. Update first.')
   return {
     app: 'kinetic',
     version: BACKUP_VERSION,
@@ -146,5 +177,8 @@ export function parseBackup(json: string): Backup {
     routines: list(data.routines, 'routines').map(routine),
     workouts: list(data.workouts, 'workouts').map(workout),
     media: list(data.media, 'pictures').map(media),
+    ...(data.version === 1
+      ? { profile: parseProfile(undefined), weights: [] }
+      : { profile: profile(data.profile), weights: weights(data.weights), background: background(data.background) }),
   }
 }

@@ -69,7 +69,7 @@ button.card { color: var(--ink); }
 .badge { position: absolute; top: 5px; right: 5px; padding: 2px 5px; border-radius: 6px; background: rgba(0,0,0,.55); color: #fff; font-size: 9px; font-weight: 700; }
 .tile-name { width: 100%; padding: 6px 4px 8px; font-size: 11px; font-weight: 700; }
 
-.segmented { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 12px; background: var(--bg); }
+.segmented { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; padding: 4px; border-radius: 12px; background: var(--bg); }
 .segmented button { min-height: 44px; border: 0; border-radius: 9px; background: transparent; color: var(--muted); font-size: 13px; font-weight: 600; }
 .segmented button[aria-pressed='true'] {
   color: var(--on);

@@ -132,3 +132,29 @@ button.row { border: 0; background: none; padding: 0; }
 .drawings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .drawings img { width: 100%; aspect-ratio: 1; object-fit: contain; background: #fff; border-radius: 12px; }
 .card a { color: var(--accent); }
+
+/* Body and goals */
+.fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.fields input.num, .fields select, .fields input[type='date'] { width: 100%; min-width: 0; }
+.field select, .field input[type='date'] { font: inherit; font-size: 16px; font-weight: 600; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; min-height: 44px; padding: 0 8px; }
+.big-number { display: block; font-size: 22px; font-weight: 800; }
+.big-number .muted { font-size: 14px; font-weight: 500; }
+.bmi { position: relative; padding-bottom: 10px; }
+.bmi-bar { display: flex; gap: 2px; height: 10px; border-radius: 5px; overflow: hidden; }
+.bmi-bar i:nth-child(1) { background: var(--muted); }
+.bmi-bar i:nth-child(2) { background: var(--accent); }
+.bmi-bar i:nth-child(3) { background: var(--accent2); }
+.bmi-bar i:nth-child(4) { background: var(--accent3); }
+.bmi-mark { position: absolute; bottom: 0; width: 0; height: 0; border-left: 7px solid transparent; border-right: 7px solid transparent; border-bottom: 10px solid var(--ink); transform: translateX(-7px); }
+.bmi-labels { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); }
+.target { display: flex; flex-direction: column; gap: 4px; padding: 12px; border-radius: 14px; font-size: 13px; background: color-mix(in srgb, var(--accent) 10%, var(--card)); }
+.target-kcal { font-size: 22px; font-weight: 800; color: var(--accent); }
+.weight-card { display: flex; align-items: center; gap: 12px; width: 100%; color: var(--ink); }
+.chart { max-width: 100%; height: auto; flex: none; }
+.weight-row { flex-wrap: nowrap; border-top: 1px solid var(--line); padding-top: 8px; }
+.weight-row:first-child { border-top: 0; padding-top: 0; }
+/* Each label sits under its own segment of the bar. */
+.bmi-labels { gap: 2px; text-align: center; }
+.bmi-labels span:nth-child(1) { flex: 18.5 1 0; }
+.bmi-labels span:nth-child(2) { flex: 6.5 1 0; }
+.bmi-labels span:nth-child(3), .bmi-labels span:nth-child(4) { flex: 5 1 0; }

@@ -3,7 +3,8 @@ import { useState } from 'react'
 /** A number box that can be cleared while typing. Accepts a comma as the decimal mark. */
 export function NumberInput({ label, value, onChange, decimal, min = 0, max = 999 }: {
   label: string
-  value: number
+  /** Left out for a box that has not been filled in. */
+  value?: number
   onChange(value: number): void
   decimal?: boolean
   min?: number
@@ -15,7 +16,8 @@ export function NumberInput({ label, value, onChange, decimal, min = 0, max = 99
       className="num"
       aria-label={label}
       inputMode={decimal ? 'decimal' : 'numeric'}
-      value={draft ?? String(value)}
+      value={draft ?? (value === undefined ? '' : String(value))}
+      placeholder="–"
       onFocus={(e) => e.target.select()}
       onChange={(e) => {
         const text = e.target.value

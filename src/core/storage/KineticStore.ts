@@ -1,3 +1,5 @@
+import type { Profile } from '../body/profile'
+import type { WeightEntry } from '../body/weights'
 import type { Routine, Workout } from '../gym/types'
 import type { KeyValueStore } from './KeyValueStore'
 
@@ -10,11 +12,20 @@ export interface MediaItem {
   data: ArrayBuffer
 }
 
+/** The user's own background picture. */
+export interface Picture {
+  mime: string
+  data: ArrayBuffer
+}
+
 export interface Snapshot {
   settings: unknown
   routines: Routine[]
   workouts: Workout[]
   media: MediaItem[]
+  profile: Profile
+  weights: WeightEntry[]
+  background?: Picture
 }
 
 /** Storage port for everything the app saves. */
@@ -31,6 +42,13 @@ export interface KineticStore extends KeyValueStore {
   listMedia(exerciseId?: string): Promise<MediaItem[]>
   saveMedia(item: MediaItem): Promise<void>
   deleteMedia(id: string): Promise<void>
+  getProfile(): Promise<Profile>
+  saveProfile(profile: Profile): Promise<void>
+  /** Oldest first. */
+  listWeights(): Promise<WeightEntry[]>
+  saveWeights(weights: WeightEntry[]): Promise<void>
+  getBackground(): Promise<Picture | undefined>
+  setBackground(picture: Picture | undefined): Promise<void>
   /** Replaces everything, all or nothing. */
   replaceAll(snapshot: Snapshot): Promise<void>
 }

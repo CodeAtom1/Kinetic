@@ -1,6 +1,8 @@
 import Dexie, { type Table } from 'dexie'
+import { parseProfile } from '../../core/body/profile'
+import { parseWeights } from '../../core/body/weights'
 import type { Routine, Workout } from '../../core/gym/types'
-import type { KineticStore, MediaItem } from '../../core/storage/KineticStore'
+import type { KineticStore, MediaItem, Picture } from '../../core/storage/KineticStore'
 
 interface Row {
   key: string
@@ -9,6 +11,9 @@ interface Row {
 
 const SETTINGS_KEY = 'settings'
 const ACTIVE_KEY = 'activeWorkout'
+const PROFILE_KEY = 'profile'
+const WEIGHTS_KEY = 'weights'
+const BACKGROUND_KEY = 'background'
 
 class KineticDb extends Dexie {
   keyValue!: Table<Row, string>
@@ -46,10 +51,19 @@ export function createIndexedDbStore(name = 'kinetic'): KineticStore {
       exerciseId ? db.media.where('exerciseId').equals(exerciseId).toArray() : db.media.toArray(),
     saveMedia: async (item) => void (await db.media.put(item)),
     deleteMedia: (id) => db.media.delete(id),
+    getProfile: async () => parseProfile(await get(PROFILE_KEY)),
+    saveProfile: (profile) => set(PROFILE_KEY, profile),
+    listWeights: async () => parseWeights(await get(WEIGHTS_KEY)),
+    saveWeights: (weights) => set(WEIGHTS_KEY, weights),
+    getBackground: async () => (await get(BACKGROUND_KEY)) as Picture | undefined,
+    setBackground: (picture) => (picture ? set(BACKGROUND_KEY, picture) : db.keyValue.delete(BACKGROUND_KEY)),
     replaceAll: (snapshot) =>
       db.transaction('rw', [db.keyValue, db.routines, db.workouts, db.media], async () => {
         await Promise.all([db.keyValue.clear(), db.routines.clear(), db.workouts.clear(), db.media.clear()])
         await set(SETTINGS_KEY, snapshot.settings)
+        await set(PROFILE_KEY, snapshot.profile)
+        await set(WEIGHTS_KEY, snapshot.weights)
+        if (snapshot.background) await set(BACKGROUND_KEY, snapshot.background)
         await db.routines.bulkAdd(snapshot.routines)
         await db.workouts.bulkAdd(snapshot.workouts)
         await db.media.bulkAdd(snapshot.media)

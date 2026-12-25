@@ -1,7 +1,7 @@
 import type { KeyValueStore } from '../storage/KeyValueStore'
 import { DEFAULT_THEME_ID, isThemeId, type ThemeId } from '../themes/themes'
 
-export type BackgroundMode = 'none' | 'photo'
+export type BackgroundMode = 'none' | 'photo' | 'own'
 
 export interface Settings {
   themeId: ThemeId
@@ -18,7 +18,9 @@ export function parseSettings(raw: unknown): Settings {
   return {
     themeId: isThemeId(data.themeId) ? data.themeId : DEFAULT_SETTINGS.themeId,
     background:
-      data.background === 'none' || data.background === 'photo' ? data.background : DEFAULT_SETTINGS.background,
+      data.background === 'none' || data.background === 'photo' || data.background === 'own'
+        ? data.background
+        : DEFAULT_SETTINGS.background,
   }
 }
 

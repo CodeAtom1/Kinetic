@@ -5,6 +5,13 @@ A personal health tracker that runs as a web app (PWA) on your iPhone. Data stay
 - Milestone 1: tabs, themes and saved settings.
 - Milestone 2: gym logging. Routines and a routine library, 125 exercises with how-to pages and a search screen, a workout
   screen with a tick per set and a rest timer, past workouts, and backup export and import.
+- Milestone 3: body and goals. Height, weight, age and activity, BMI, a daily calorie and macro target,
+  a weight log with a trend, and your own background picture. Backups include all of it; backups made
+  before this milestone still import.
+
+The calorie target uses the Mifflin–St Jeor formula with an activity factor and your weekly pace. It is
+a general estimate, not medical advice. It will not go below 1,200 kcal (female) or 1,500 kcal (male),
+and gives no estimate under age 18.
 
 How-to text for five exercises comes from the approved mockups. The rest was written by AI and has
 **not been checked by a trainer**. The app says so on those pages.

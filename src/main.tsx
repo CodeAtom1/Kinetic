@@ -4,6 +4,7 @@ import { createRoot } from 'react-dom/client'
 import { registerSW } from 'virtual:pwa-register'
 import { createIndexedDbStore, requestPersistentStorage } from './platform/web/indexedDbStore'
 import { App } from './ui/App'
+import { BodyProvider } from './ui/body/BodyProvider'
 import { GymProvider } from './ui/gym/GymProvider'
 import { SettingsProvider } from './ui/SettingsProvider'
 import './ui/theme/app.css'
@@ -19,7 +20,9 @@ createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <SettingsProvider store={store}>
       <GymProvider store={store}>
-        <App />
+        <BodyProvider store={store}>
+          <App />
+        </BodyProvider>
       </GymProvider>
     </SettingsProvider>
   </StrictMode>,

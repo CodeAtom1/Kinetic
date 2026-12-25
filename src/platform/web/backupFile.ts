@@ -17,14 +17,25 @@ function fromBase64(text: string): ArrayBuffer {
 }
 
 export async function buildBackupFile(store: KineticStore, now = Date.now()): Promise<File> {
-  const [settings, routines, workouts, media] = await Promise.all([
+  const [settings, routines, workouts, media, profile, weights, background] = await Promise.all([
     loadSettings(store),
     store.listRoutines(),
     store.listWorkouts(),
     store.listMedia(),
+    store.getProfile(),
+    store.listWeights(),
+    store.getBackground(),
   ])
   const backup = createBackup(
-    { settings, routines, workouts, media: media.map(({ data, ...m }) => ({ ...m, base64: toBase64(data) })) },
+    {
+      settings,
+      routines,
+      workouts,
+      media: media.map(({ data, ...m }) => ({ ...m, base64: toBase64(data) })),
+      profile,
+      weights,
+      background: background && { mime: background.mime, base64: toBase64(background.data) },
+    },
     now,
   )
   const date = new Date(now)
@@ -40,6 +51,9 @@ export async function restoreBackup(store: KineticStore, json: string): Promise<
     routines: backup.routines,
     workouts: backup.workouts,
     media: backup.media.map(({ base64, ...m }) => ({ ...m, data: fromBase64(base64) })),
+    profile: backup.profile,
+    weights: backup.weights,
+    background: backup.background && { mime: backup.background.mime, data: fromBase64(backup.background.base64) },
   })
 }
 

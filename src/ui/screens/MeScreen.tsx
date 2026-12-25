@@ -1,6 +1,8 @@
 import { getTheme, THEMES, type Theme } from '../../core/themes/themes'
 import type { BackgroundMode } from '../../core/settings/settings'
+import { BodyCards } from '../body/BodyCards'
 import { Card } from '../components/Card'
+import { OwnBackground } from './OwnBackground'
 import { useSettings } from '../SettingsProvider'
 import { shadedPhoto } from '../theme/themeStyle'
 import { DataCard } from './DataCard'
@@ -8,6 +10,7 @@ import { DataCard } from './DataCard'
 const BACKGROUNDS: readonly { id: BackgroundMode; label: string }[] = [
   { id: 'none', label: 'None' },
   { id: 'photo', label: 'Theme photo' },
+  { id: 'own', label: 'Your own' },
 ]
 
 function ThemeTile({ theme, selected, onPick }: { theme: Theme; selected: boolean; onPick(): void }) {
@@ -33,6 +36,7 @@ export function MeScreen() {
   return (
     <>
       <h1>Me</h1>
+      <BodyCards />
       <Card title="App theme" note={current.name}>
         <div className="tiles">
           {THEMES.map((theme) => (
@@ -53,11 +57,9 @@ export function MeScreen() {
             Photo: {current.photoCredit}
           </div>
         )}
+        {settings.background === 'own' && <OwnBackground />}
       </Card>
       <DataCard />
-      <Card title="Body and goals">
-        <p className="muted">Arrives in a later milestone.</p>
-      </Card>
     </>
   )
 }

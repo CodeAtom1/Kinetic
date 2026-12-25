@@ -3,6 +3,8 @@ import { getTheme } from '../../core/themes/themes'
 import { Card } from '../components/Card'
 import { setCounts } from '../../core/gym/workout'
 import { useGym } from '../gym/GymProvider'
+import { useBody } from '../body/BodyProvider'
+import { CaloriesCard, WeightCard } from '../body/TodayCards'
 import { go } from '../routes'
 import { useSettings } from '../SettingsProvider'
 import { shadedPhoto } from '../theme/themeStyle'
@@ -26,10 +28,12 @@ function WorkoutCard() {
 
 export function TodayScreen() {
   const { settings } = useSettings()
+  const { backgroundUrl } = useBody()
   const theme = getTheme(settings.themeId)
   const showPhoto = settings.background === 'photo'
+  const ownPhoto = settings.background === 'own' && backgroundUrl !== undefined
   // Backdrop themes already show the photo behind the screen, so the header is glass.
-  const look = showPhoto && theme.hasBackdrop ? 'glass' : showPhoto ? 'photo' : 'plain'
+  const look = ownPhoto || (showPhoto && theme.hasBackdrop) ? 'glass' : showPhoto ? 'photo' : 'plain'
 
   return (
     <>
@@ -37,9 +41,9 @@ export function TodayScreen() {
         <div className="hero-date">{dayLabel(new Date())}</div>
         <h1>Today</h1>
       </header>
-      <Card title="Calories"><p className="muted">Food logging arrives in a later milestone.</p></Card>
+      <CaloriesCard />
       <WorkoutCard />
-      <Card title="Weight"><p className="muted">Your weight trend will show here.</p></Card>
+      <WeightCard />
     </>
   )
 }

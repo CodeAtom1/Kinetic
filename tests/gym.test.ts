@@ -10,6 +10,7 @@ import {
   finishWorkout, lastSets, newRoutineExercise, routineFromWorkout, setForRemaining, setSetCount, startWorkout,
   tickNextSet, toggleSet,
 } from '../src/core/gym/workout'
+import { DEFAULT_PROFILE } from '../src/core/body/profile'
 import { DEFAULT_SETTINGS } from '../src/core/settings/settings'
 import { buildBackupFile, restoreBackup } from '../src/platform/web/backupFile'
 import { createIndexedDbStore } from '../src/platform/web/indexedDbStore'
@@ -122,11 +123,11 @@ describe('storage and backup', () => {
   it('rejects a bad file without touching saved data', async () => {
     const store = createIndexedDbStore('safe-db')
     await store.saveRoutine({ ...routine, createdAt: 1 })
-    const empty = createBackup({ settings: DEFAULT_SETTINGS, routines: [], workouts: [], media: [] }, 1)
+    const empty = createBackup({ settings: DEFAULT_SETTINGS, routines: [], workouts: [], media: [], profile: DEFAULT_PROFILE, weights: [] }, 1)
     const bad = [
       'hello',
       '{"app":"other"}',
-      JSON.stringify({ ...empty, version: 2 }),
+      JSON.stringify({ ...empty, version: 3 }),
       JSON.stringify({ ...empty, routines: [{ id: 'x' }] }),
       JSON.stringify({ ...empty, media: [{ id: 'm', exerciseId: 'bench-press', kind: 'photo', mime: 'image/svg+xml', base64: 'AAAA' }] }),
     ]
