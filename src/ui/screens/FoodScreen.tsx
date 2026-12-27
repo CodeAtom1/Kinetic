@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { dailyTargets } from '../../core/body/estimate'
 import { latestWeight } from '../../core/body/weights'
+import { addDays } from '../../core/dashboard/summary'
 import { dayKey, daysBetween } from '../../core/dates/dayKey'
 import { entriesOn, portionLabel, previousMeal, totals } from '../../core/food/food'
 import { MEALS, type FoodEntry, type Meal } from '../../core/food/types'
@@ -10,16 +11,9 @@ import { Icon } from '../components/Icon'
 import { Sheet } from '../components/Sheet'
 import { AddFood } from '../food/AddFood'
 import { useFood } from '../food/FoodProvider'
+import { MEAL_COLOURS } from '../food/mealColours'
 import { PortionPanel } from '../food/PortionPanel'
 import { go } from '../routes'
-
-const MEAL_COLOURS: Record<Meal, string> = { breakfast: 'var(--accent2)', lunch: 'var(--accent)', snack: 'var(--accent3)', dinner: 'color-mix(in srgb, var(--accent2) 45%, var(--accent))' }
-
-const shift = (key: string, days: number) => {
-  const date = new Date(`${key}T12:00:00`)
-  date.setDate(date.getDate() + days)
-  return dayKey(date)
-}
 
 function Summary({ date }: { date: string }) {
   const { log } = useFood()
@@ -70,12 +64,12 @@ export function FoodScreen() {
     <>
       <h1>Food</h1>
       <div className="day-nav">
-        <button className="round" aria-label="Previous day" onClick={() => setDate(shift(date, -1))}><Icon path="M15 6l-6 6 6 6" size={18} /></button>
+        <button className="round" aria-label="Previous day" onClick={() => setDate(addDays(date, -1))}><Icon path="M15 6l-6 6 6 6" size={18} /></button>
         <div className="center">
           <b>{age === 0 ? 'Today' : age === 1 ? 'Yesterday' : keyLabel(date)}</b>
           {age < 2 && <div className="muted">{keyLabel(date)}</div>}
         </div>
-        <button className="round" aria-label="Next day" disabled={age <= 0} onClick={() => setDate(shift(date, 1))}><Icon path="M9 6l6 6-6 6" size={18} /></button>
+        <button className="round" aria-label="Next day" disabled={age <= 0} onClick={() => setDate(addDays(date, 1))}><Icon path="M9 6l6 6-6 6" size={18} /></button>
       </div>
       <Summary date={date} />
 

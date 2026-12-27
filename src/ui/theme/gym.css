@@ -211,3 +211,34 @@ button.row { border: 0; background: none; padding: 0; }
 .pose-picture { margin: 0; }
 .pose-picture img { display: block; width: 100%; height: 200px; object-fit: contain; border-radius: 12px; background: #fff; }
 .pose-picture figcaption { font-size: 11px; color: var(--muted); padding-top: 4px; }
+
+/* Today */
+.calories { display: flex; flex-direction: column; gap: 12px; width: 100%; }
+.calories .card-head { align-items: flex-start; }
+.calories .card-head .muted { display: block; }
+.calories .big-number .muted { display: inline; }
+.badge { padding: 6px 10px; border-radius: 12px; font-size: 14px; white-space: nowrap; background: color-mix(in srgb, var(--accent) 12%, var(--card)); }
+.meal-bar.tall { height: 22px; border-radius: 11px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--muted); }
+.legend > span { display: flex; align-items: center; gap: 5px; }
+.legend i { width: 9px; height: 9px; border-radius: 3px; box-shadow: inset 0 0 0 1.5px var(--muted); }
+.legend i[style] { box-shadow: none; }
+.macros { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding-top: 10px; border-top: 1px solid var(--line); }
+.macros > span { display: flex; flex-direction: column; gap: 5px; font-size: 12px; }
+.macros b { font-size: 16px; }
+.macros b .muted { font-size: 12px; font-weight: 500; }
+.bar { height: 5px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.bar i { display: block; height: 100%; }
+.tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.card.activity { gap: 6px; padding: 14px; min-width: 0; overflow-wrap: anywhere; }
+.card.activity b { font-size: 17px; }
+.card.activity .secondary { margin-top: auto; padding: 6px 8px; }
+.tile-head { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; }
+.week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); text-align: center; font-size: 12px; color: var(--muted); }
+.week button { display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 0; padding: 4px 0 6px; color: inherit; }
+.week i { width: 28px; height: 28px; border-radius: 14px; background: var(--line); }
+.week i.gym { background: var(--accent); }
+.week i.yoga { background: color-mix(in srgb, var(--accent) 35%, var(--card)); }
+.week .today { color: var(--ink); font-weight: 700; }
+.week .today i { box-shadow: 0 0 0 3px var(--card), 0 0 0 5px var(--accent); }
+.week button:disabled { opacity: .55; }

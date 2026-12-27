@@ -15,6 +15,8 @@ A personal health tracker that runs as a web app (PWA) on your iPhone. Data stay
 - Milestone 5: yoga. 31 poses, three starter sessions that you can edit, clone or delete, a guided timer that
   counts down every hold and side, notes, past sessions, and a card on Today. The how-to steps were written
   by AI and have **not been checked by a yoga teacher**.
+- Milestone 6: the Today dashboard. Calories by meal with macro bars, gym and yoga tiles, the weight trend,
+  and a week row (Monday first). Tap a day to see everything logged on it, or step back to earlier weeks.
 
 **Dish values are estimates** for typical home cooking, written by AI and not lab-measured. Recipes vary a lot.
 Open a dish and use "Edit this dish" to correct it.
